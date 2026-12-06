@@ -67,6 +67,7 @@ def test_kaggle_notebook_valid_and_safe() -> None:
     full_source = "\n".join(
         "".join(cell.get("source", [])) for cell in nb["cells"]
     )
+    assert "/kaggle/input/hf-token-secret/hf_token.txt" in full_source
     assert "kaggle_secrets" in full_source
     assert "Qwen3.5" in full_source
     assert "load_in_4bit" in full_source

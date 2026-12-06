@@ -1,0 +1,15 @@
+{
+  "id": "tahadhiab/aradegdoc-smoke-t4x2",
+  "title": "AraDegDoc Phase 1 Smoke Test (T4x2)",
+  "code_file": "01_kaggle_t4x2_smoke_test.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tahadhiab/hf-token-secret"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
