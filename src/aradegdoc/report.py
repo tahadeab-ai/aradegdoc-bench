@@ -30,12 +30,18 @@ def render_benchmark_table(artifacts_dir: Path) -> str:
     ]
     for path in summary_files:
         data = json.loads(path.read_text(encoding="utf-8"))
-        run_name = str(data.get("model") or path.stem.removesuffix("_summary"))
-        split = str(data.get("split") or "-")
-        kv_f1 = _format_float(data.get("kv_f1"))
-        over_ext = _format_float(data.get("over_extraction_rate_overall"))
-        false_abs = _format_float(data.get("false_abstention_rate"))
-        num_err = _format_float(data.get("numeral_script_error_rate"))
+        metrics = data.get("metrics") if isinstance(data.get("metrics"), dict) else data
+        run_name = str(
+            data.get("model")
+            or data.get("model_id")
+            or data.get("run_name")
+            or path.stem.removesuffix("_summary")
+        )
+        split = str(data.get("split") or ("smoke_20" if "smoke" in path.stem else "-"))
+        kv_f1 = _format_float(metrics.get("kv_f1"))
+        over_ext = _format_float(metrics.get("over_extraction_rate_overall"))
+        false_abs = _format_float(metrics.get("false_abstention_rate"))
+        num_err = _format_float(metrics.get("numeral_script_error_rate"))
         lines.append(f"| {run_name} | {split} | {kv_f1} | {over_ext} | {false_abs} | {num_err} |")
     return "\n".join(lines)
 

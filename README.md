@@ -18,7 +18,10 @@
 ## Benchmark Results
 
 <!-- BENCHMARK_TABLE_START -->
-No benchmark runs recorded yet (Phase 0).
+| Run | Split | KV-F1 | Over-Ext (Overall) | False Abstention | Numeral Script Err |
+| --- | --- | --- | --- | --- | --- |
+| Qwen/Qwen3.5-2B | smoke_20 | 0.5879 | 0.3333 | 0.1029 | 0.0000 |
+| Qwen/Qwen3-VL-4B-Instruct | smoke_20 | 0.6126 | 0.0889 | 0.1200 | 0.1111 |
 <!-- BENCHMARK_TABLE_END -->
 
 ## Reproducible Quickstart
