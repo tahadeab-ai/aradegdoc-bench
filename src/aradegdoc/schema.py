@@ -73,6 +73,7 @@ class SampleMetadata(BaseModel):
     seed: int | None = None
     field_states: dict[str, FieldState]
     readable_at_L0: dict[str, bool]
+    occluder_bboxes: dict[str, tuple[int, int, int, int]] = Field(default_factory=dict)
     consent_redacted: bool = True
 
 
