@@ -37,7 +37,7 @@ def test_phase3_baselines_notebook_valid_and_safe() -> None:
 
 def test_phase3_baselines_kernel_metadata() -> None:
     meta = json.loads(_METADATA_PATH.read_text(encoding="utf-8"))
-    assert meta["id"] == "tahadhiab/aradegdoc-baselines-t4x2"
+    assert meta["id"] == "tahadhiab/aradegdoc-phase-3-zero-shot-baselines-t4x2"
     assert meta["code_file"] == "03_run_baselines_t4x2.ipynb"
     assert meta["enable_gpu"] is True
     assert meta["enable_tpu"] is False

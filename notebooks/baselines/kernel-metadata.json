@@ -1,5 +1,5 @@
 {
-  "id": "tahadhiab/aradegdoc-baselines-t4x2",
+  "id": "tahadhiab/aradegdoc-phase-3-zero-shot-baselines-t4x2",
   "title": "AraDegDoc Phase 3 Zero-Shot Baselines (T4x2)",
   "code_file": "03_run_baselines_t4x2.ipynb",
   "language": "python",
