@@ -1,5 +1,5 @@
 {
-  "id": "tahadhiab/aradegdoc-build-dataset",
+  "id": "tahadhiab/aradegdoc-phase-2b-build-dataset-cpu",
   "title": "AraDegDoc Phase 2B Build Dataset (CPU)",
   "code_file": "02_build_and_push_dataset.ipynb",
   "language": "python",

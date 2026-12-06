@@ -34,7 +34,7 @@ def test_phase2b_notebook_valid_and_safe() -> None:
 
 def test_phase2b_kernel_metadata_cpu_only() -> None:
     meta = json.loads(_METADATA_PATH.read_text(encoding="utf-8"))
-    assert meta["id"] == "tahadhiab/aradegdoc-build-dataset"
+    assert meta["id"] == "tahadhiab/aradegdoc-phase-2b-build-dataset-cpu"
     assert meta["code_file"] == "02_build_and_push_dataset.ipynb"
     assert meta["enable_gpu"] is False
     assert meta["enable_tpu"] is False
