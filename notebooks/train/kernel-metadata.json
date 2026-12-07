@@ -1,5 +1,5 @@
 {
-  "id": "tahadhiab/aradegdoc-train-qwen35-2b",
+  "id": "tahadhiab/aradegdoc-phase-4-train-qwen3-5-2b-lora-t4x2",
   "title": "AraDegDoc Phase 4 Train Qwen3.5-2B LoRA (T4x2)",
   "code_file": "04_train_qwen35_2b_lora_t4x2.ipynb",
   "language": "python",
