@@ -1,0 +1,15 @@
+{
+  "id": "tahadhiab/aradegdoc-train-qwen35-2b",
+  "title": "AraDegDoc Phase 4 Train Qwen3.5-2B LoRA (T4x2)",
+  "code_file": "04_train_qwen35_2b_lora_t4x2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tahadhiab/hf-token-secret"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
