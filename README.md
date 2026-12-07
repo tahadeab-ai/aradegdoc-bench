@@ -20,6 +20,10 @@
 <!-- BENCHMARK_TABLE_START -->
 | Run | Split | KV-F1 | Over-Ext (Overall) | False Abstention | Numeral Script Err |
 | --- | --- | --- | --- | --- | --- |
+| numind/NuExtract3 | test_paired | 0.5430 | 0.2680 | 0.2352 | 0.0000 |
+| Qwen/Qwen3.5-2B | test_paired | 0.3922 | 0.3084 | 0.2080 | 0.1399 |
+| Qwen/Qwen3-VL-4B-Instruct | test_paired | 0.3842 | 0.2390 | 0.1933 | 0.0252 |
+| pytesseract-ara+eng | test_paired | 0.2210 | 0.0009 | 0.5572 | 0.0000 |
 | Qwen/Qwen3.5-2B | smoke_20 | 0.5879 | 0.3333 | 0.1029 | 0.0000 |
 | Qwen/Qwen3-VL-4B-Instruct | smoke_20 | 0.6126 | 0.0889 | 0.1200 | 0.1111 |
 <!-- BENCHMARK_TABLE_END -->

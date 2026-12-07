@@ -1,0 +1,140 @@
+{
+  "run_name": "baseline_qwen3vl_4b_4bit",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "split": "test_paired",
+  "load_in_4bit": true,
+  "load_time_sec": 59.46,
+  "peak_vram_gb": 5.47,
+  "mean_tok_per_sec": 8.84,
+  "metrics": {
+    "precision": 0.4051857585139319,
+    "recall": 0.36531751570132587,
+    "kv_f1": 0.38422018348623854,
+    "over_extraction_rate_absent": 0.272,
+    "over_extraction_rate_illegible": 0.0,
+    "over_extraction_rate_overall": 0.2390158172231986,
+    "false_abstention_rate": 0.19330076762037685,
+    "numeral_script_error_rate": 0.025240384615384616,
+    "json_parse_rate": 0.9945054945054945,
+    "schema_valid_rate": 0.9945054945054945,
+    "mean_length_ratio": 1.1061762783628937,
+    "truncation_rate": 0.005494505494505495,
+    "repetition_rate": 0.0027472527472527475
+  },
+  "per_level": {
+    "L0": {
+      "kv_f1": 0.3670212765957446,
+      "over_extraction_rate_overall": 0.264,
+      "over_extraction_rate_absent": 0.264,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.085219707057257,
+      "numeral_script_error_rate": 0.04150943396226415
+    },
+    "L1": {
+      "kv_f1": 0.3991625959525471,
+      "over_extraction_rate_overall": 0.272,
+      "over_extraction_rate_absent": 0.272,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.18242343541944075,
+      "numeral_script_error_rate": 0.01702127659574468
+    },
+    "L2": {
+      "kv_f1": 0.39620081411126196,
+      "over_extraction_rate_overall": 0.292,
+      "over_extraction_rate_absent": 0.292,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.13448735019973368,
+      "numeral_script_error_rate": 0.015625
+    },
+    "L3": {
+      "kv_f1": 0.3715110683349374,
+      "over_extraction_rate_overall": 0.16752577319587628,
+      "over_extraction_rate_absent": 0.26,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.4110929853181077,
+      "numeral_script_error_rate": 0.02631578947368421
+    }
+  },
+  "bootstrap_ci": {
+    "kv_f1": {
+      "point_estimate": 0.38422018348623854,
+      "ci_low": 0.34855741855134104,
+      "ci_high": 0.4168940341281277,
+      "n_clusters": 91,
+      "n_samples": 364
+    },
+    "over_extraction_rate_overall": {
+      "point_estimate": 0.2390158172231986,
+      "ci_low": 0.21198320413436691,
+      "ci_high": 0.26536485274846544,
+      "n_clusters": 91,
+      "n_samples": 364
+    },
+    "false_abstention_rate": {
+      "point_estimate": 0.19330076762037685,
+      "ci_low": 0.16856938981032768,
+      "ci_high": 0.21825200741384507,
+      "n_clusters": 91,
+      "n_samples": 364
+    }
+  },
+  "test_real": {
+    "num_samples": 100,
+    "metrics": {
+      "precision": 0.5298850574712644,
+      "recall": 0.57625,
+      "kv_f1": 0.5520958083832336,
+      "over_extraction_rate_absent": 0.6466666666666666,
+      "over_extraction_rate_illegible": 0.0,
+      "over_extraction_rate_overall": 0.6466666666666666,
+      "false_abstention_rate": 0.155,
+      "numeral_script_error_rate": 0.010309278350515464,
+      "json_parse_rate": 0.97,
+      "schema_valid_rate": 0.97,
+      "mean_length_ratio": 2.6133347587317837,
+      "truncation_rate": 0.03,
+      "repetition_rate": 0.02
+    },
+    "per_level": {
+      "L0": {
+        "kv_f1": 0.5568627450980393,
+        "over_extraction_rate_overall": 0.6666666666666666,
+        "over_extraction_rate_absent": 0.6666666666666666,
+        "over_extraction_rate_illegible": 0.0,
+        "false_abstention_rate": 0.125,
+        "numeral_script_error_rate": 0.0
+      },
+      "L2": {
+        "kv_f1": 0.5499999999999999,
+        "over_extraction_rate_overall": 0.638095238095238,
+        "over_extraction_rate_absent": 0.638095238095238,
+        "over_extraction_rate_illegible": 0.0,
+        "false_abstention_rate": 0.16785714285714284,
+        "numeral_script_error_rate": 0.014925373134328358
+      }
+    },
+    "bootstrap_ci": {
+      "kv_f1": {
+        "point_estimate": 0.5520958083832336,
+        "ci_low": 0.533408901761877,
+        "ci_high": 0.5697500611547948,
+        "n_clusters": 100,
+        "n_samples": 100
+      },
+      "over_extraction_rate_overall": {
+        "point_estimate": 0.6466666666666666,
+        "ci_low": 0.6265000000000002,
+        "ci_high": 0.6666666666666666,
+        "n_clusters": 100,
+        "n_samples": 100
+      },
+      "false_abstention_rate": {
+        "point_estimate": 0.155,
+        "ci_low": 0.12875,
+        "ci_high": 0.18625,
+        "n_clusters": 100,
+        "n_samples": 100
+      }
+    }
+  }
+}
