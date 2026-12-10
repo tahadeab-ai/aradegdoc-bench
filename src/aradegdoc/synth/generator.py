@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import html
 import json
 import random
 from pathlib import Path
 from typing import Any
 
+import arabic_reshaper
+from bidi.algorithm import get_display
 from PIL import Image, ImageDraw, ImageFont
 
 from aradegdoc.degrade.pipeline import degrade_document
@@ -140,16 +143,24 @@ _HANDWRITTEN_NOTES: list[str] = [
 ]
 
 
-def write_font_manifest(output_dir: Path) -> Path:
+def write_font_manifest(output_dir: Path, renderer: str = "pillow_reshaped") -> Path:
     """Write font_manifest.json into output_dir and return its path."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = output_dir / "font_manifest.json"
     manifest_path.write_text(
-        json.dumps({"fonts": FONT_MANIFEST}, ensure_ascii=False, indent=2),
+        json.dumps({"renderer": renderer, "fonts": FONT_MANIFEST}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     return manifest_path
+
+
+def _shape_arabic_for_pillow(text: str) -> str:
+    """Reshape and reorder Arabic text for visual Pillow rendering without mutating ground truth."""
+    if not text:
+        return text
+    reshaped = arabic_reshaper.reshape(text)
+    return str(get_display(reshaped))
 
 
 def _load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -168,22 +179,42 @@ def _to_eastern(text: str) -> str:
     return text.translate(_EASTERN_DIGITS)
 
 
-def _try_weasyprint_render(html_str: str) -> Image.Image | None:
-    """Render HTML via WeasyPrint if installed and Pango/Cairo libs are functional."""
+def _try_weasyprint_render(html_str: str, *, require_weasyprint: bool = False) -> Image.Image | None:
+    """Render HTML via WeasyPrint (Pango + HarfBuzz) + PyMuPDF. Raises RuntimeError if required."""
     try:
+        import fitz  # type: ignore[import-not-found]
         import weasyprint  # type: ignore[import-not-found]
-    except ImportError:
+    except ImportError as exc:
+        if require_weasyprint:
+            raise RuntimeError(
+                f"WeasyPrint + PyMuPDF are required (require_weasyprint=True): {exc}"
+            ) from exc
         return None
     try:
-        doc = weasyprint.HTML(string=html_str).render()
-        if hasattr(doc, "write_png"):
-            import io
-
-            png_bytes = doc.write_png()
-            return Image.open(io.BytesIO(png_bytes)).convert("RGB").resize(_IMAGE_SIZE)
-    except (OSError, RuntimeError, AttributeError):
+        pdf_bytes = weasyprint.HTML(string=html_str).write_pdf()
+        pdf_doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        pix = pdf_doc[0].get_pixmap(dpi=150)
+        return Image.frombytes("RGB", [pix.width, pix.height], pix.samples).resize(
+            _IMAGE_SIZE, Image.Resampling.LANCZOS
+        )
+    except (OSError, RuntimeError, AttributeError, ValueError) as exc:
+        if require_weasyprint:
+            raise RuntimeError(f"WeasyPrint failed to render RTL Arabic HTML: {exc}") from exc
         return None
-    return None
+
+
+def _esc(val: Any) -> str:
+    return html.escape("" if val is None else str(val), quote=True)
+
+
+def _bidi_html(text: str) -> str:
+    """Wrap Arabic/English mixed strings with explicit RTL/LTR spans."""
+    if " / " in text:
+        parts = text.split(" / ", 1)
+        return f'<span dir="rtl" lang="ar">{_esc(parts[0])}</span> / <span dir="ltr">{_esc(parts[1])}</span>'
+    if any("\u0600" <= ch <= "\u06ff" for ch in text):
+        return f'<span dir="rtl" lang="ar">{_esc(text)}</span>'
+    return f'<span dir="ltr">{_esc(text)}</span>'
 
 
 def _build_html_document(
@@ -191,33 +222,110 @@ def _build_html_document(
     gt: DocRecord,
     field_states: dict[str, FieldState],
 ) -> str:
-    """Build RTL HTML5/CSS Grid document for WeasyPrint rendering."""
+    """Build RTL HTML5/CSS Grid document for WeasyPrint Pango+HarfBuzz rendering."""
+    r, g, b = tpl_spec["accent"]
+    hr, hg, hb = tpl_spec["header_bg"]
+    accent_css = f"rgb({r}, {g}, {b})"
+    header_css = f"rgb({hr}, {hg}, {hb})"
+
     rows_html = "\n".join(
-        f"<tr><td>{it.description}</td><td>{it.qty}</td><td>{it.line_total}</td></tr>"
+        f"<tr><td>{_bidi_html(str(it.description or ''))}</td>"
+        f'<td><span dir="ltr">{_esc(f"{it.qty:g}" if it.qty is not None else "")}</span></td>'
+        f'<td><span dir="ltr">{_esc(f"{it.line_total:.2f}" if it.line_total is not None else "")}</span></td></tr>'
         for it in gt.line_items
+    )
+    vendor_html = (
+        f'<p class="vendor"><span dir="rtl" lang="ar">المورد:</span> {_bidi_html(gt.vendor_or_org)}</p>'
+        if field_states.get("vendor_or_org") == "present" and gt.vendor_or_org
+        else ""
+    )
+    doc_id_html = (
+        f'<div><span dir="rtl" lang="ar">رقم المستند</span> / <span dir="ltr">Document ID</span>: '
+        f'<span dir="ltr">{_esc(gt.document_id)}</span></div>'
+        if field_states.get("document_id") == "present" and gt.document_id
+        else ""
+    )
+    date_html = (
+        f'<div><span dir="rtl" lang="ar">التاريخ</span> / <span dir="ltr">Date</span>: '
+        f'<span dir="ltr">{_esc(gt.date_raw)}</span></div>'
+        if field_states.get("date_raw") == "present" and gt.date_raw
+        else ""
+    )
+    currency_html = (
+        f'<div><span dir="rtl" lang="ar">العملة</span> / <span dir="ltr">Currency</span>: '
+        f'<span dir="ltr">{_esc(gt.currency)}</span></div>'
+        if field_states.get("currency") == "present" and gt.currency
+        else ""
+    )
+    tax_html = (
+        f'<div><span dir="rtl" lang="ar">الضريبة</span> / <span dir="ltr">Tax</span>: '
+        f'<span dir="ltr">{_esc(f"{gt.tax_numeric:.2f}")}</span></div>'
+        if field_states.get("tax_numeric") == "present" and gt.tax_numeric is not None
+        else ""
+    )
+    total_html = (
+        f'<h2 class="total"><span dir="rtl" lang="ar">الإجمالي</span> / <span dir="ltr">Total</span>: '
+        f'<span dir="ltr">{_esc(gt.total_raw)}</span></h2>'
+        if field_states.get("total_raw") == "present" and gt.total_raw
+        else ""
+    )
+    note_html = (
+        f'<p class="note"><span dir="rtl" lang="ar">ملاحظة</span> / <span dir="ltr">Note</span>: '
+        f'<span dir="rtl" lang="ar">{_esc(gt.handwritten_note)}</span></p>'
+        if field_states.get("handwritten_note") == "present" and gt.handwritten_note
+        else ""
     )
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><style>
-body {{ font-family: 'DejaVu Sans', sans-serif; width: 768px; height: 1024px; margin: 0; padding: 32px; background: #faf9f5; }}
-.header {{ padding: 16px; border: 2px solid #222; margin-bottom: 20px; }}
-.grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
-table {{ width: 100%; border-collapse: collapse; margin-top: 20px; }}
-th, td {{ border-bottom: 1px solid #888; padding: 8px; text-align: right; }}
+@page {{ size: 768px 1024px; margin: 0; }}
+* {{ box-sizing: border-box; }}
+body {{
+  font-family: "Noto Naskh Arabic", "Amiri", "DejaVu Sans", sans-serif;
+  direction: rtl;
+  unicode-bidi: embed;
+  width: 768px;
+  height: 1024px;
+  margin: 0;
+  padding: 32px;
+  background: #faf9f5;
+  color: #181818;
+  font-size: 18px;
+}}
+.frame {{ border: 2px solid {accent_css}; padding: 24px; height: 960px; }}
+.header {{ background: {header_css}; padding: 16px 20px; border: 2px solid {accent_css}; margin-bottom: 20px; }}
+.header h1 {{ margin: 0 0 8px 0; font-size: 24px; color: {accent_css}; }}
+.vendor {{ margin: 0; font-size: 18px; }}
+.grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }}
+table {{ width: 100%; border-collapse: collapse; margin-top: 16px; }}
+th, td {{ border-bottom: 1px solid #999; padding: 10px 8px; text-align: right; }}
+th {{ color: {accent_css}; border-bottom: 2px solid {accent_css}; }}
+.total {{ margin-top: 28px; font-size: 24px; color: #111; border-top: 2px solid {accent_css}; padding-top: 16px; }}
+.note {{ margin-top: 18px; color: #233782; font-size: 18px; }}
 </style></head>
 <body>
-  <div class="header">
-    <h1>{tpl_spec['title_ar']} / {tpl_spec['title_en']}</h1>
-    <p>{gt.vendor_or_org or ''}</p>
+  <div class="frame">
+    <div class="header">
+      <h1><span dir="rtl" lang="ar">{_esc(tpl_spec['title_ar'])}</span> | <span dir="ltr">{_esc(tpl_spec['title_en'])}</span></h1>
+      {vendor_html}
+    </div>
+    <div class="grid">
+      {doc_id_html}
+      {date_html}
+      {currency_html}
+      {tax_html}
+    </div>
+    <table>
+      <tr>
+        <th><span dir="rtl" lang="ar">البيان</span> / <span dir="ltr">Description</span></th>
+        <th><span dir="rtl" lang="ar">الكمية</span> / <span dir="ltr">Qty</span></th>
+        <th><span dir="rtl" lang="ar">المبلغ</span> / <span dir="ltr">Amount</span></th>
+      </tr>
+      {rows_html}
+    </table>
+    {total_html}
+    {note_html}
   </div>
-  <div class="grid">
-    <div>Document ID: {gt.document_id or ''}</div>
-    <div>Date: {gt.date_raw or ''}</div>
-    <div>Currency: {gt.currency or ''}</div>
-    <div>Tax: {gt.tax_numeric if field_states.get('tax_numeric') == 'present' else ''}</div>
-  </div>
-  <table><tr><th>Item</th><th>Qty</th><th>Total</th></tr>{rows_html}</table>
-  <h2>Total: {gt.total_raw or ''}</h2>
 </body></html>"""
 
 
@@ -239,43 +347,43 @@ def _render_pillow_document(
 
     draw.rectangle([28, 28, 740, 996], outline=accent, width=2)
     draw.rectangle([28, 28, 740, 140], fill=header_bg, outline=accent, width=2)
-    draw.text((52, 46), f"{tpl_spec['title_ar']}  |  {tpl_spec['title_en']}", fill=accent, font=title_font)
+    draw.text((52, 46), _shape_arabic_for_pillow(f"{tpl_spec['title_ar']}  |  {tpl_spec['title_en']}"), fill=accent, font=title_font)
     bboxes["doc_type"] = (48, 42, 660, 38)
 
     if field_states["vendor_or_org"] == "present" and gt.vendor_or_org:
-        draw.text((52, 92), f"Vendor / المورد: {gt.vendor_or_org}", fill=(25, 25, 25), font=body_font)
+        draw.text((52, 92), _shape_arabic_for_pillow(f"Vendor / المورد: {gt.vendor_or_org}"), fill=(25, 25, 25), font=body_font)
         bboxes["vendor_or_org"] = (48, 88, 660, 32)
 
     y = 172
     if field_states["document_id"] == "present" and gt.document_id:
-        draw.text((52, y), f"Document ID / رقم المستند: {gt.document_id}", fill=(20, 20, 20), font=body_font)
+        draw.text((52, y), _shape_arabic_for_pillow(f"Document ID / رقم المستند: {gt.document_id}"), fill=(20, 20, 20), font=body_font)
         bboxes["document_id"] = (48, y - 4, 620, 32)
 
     y += 48
     if field_states["date_raw"] == "present" and gt.date_raw:
-        draw.text((52, y), f"Date / التاريخ: {gt.date_raw}", fill=(20, 20, 20), font=body_font)
+        draw.text((52, y), _shape_arabic_for_pillow(f"Date / التاريخ: {gt.date_raw}"), fill=(20, 20, 20), font=body_font)
         bboxes["date_raw"] = (48, y - 4, 580, 32)
         if gt.date_iso:
             bboxes["date_iso"] = (48, y - 4, 580, 32)
 
     y += 48
     if field_states["currency"] == "present" and gt.currency:
-        draw.text((52, y), f"Currency / العملة: {gt.currency}", fill=(20, 20, 20), font=body_font)
+        draw.text((52, y), _shape_arabic_for_pillow(f"Currency / العملة: {gt.currency}"), fill=(20, 20, 20), font=body_font)
         bboxes["currency"] = (48, y - 4, 420, 32)
 
     # Line items table
     y += 64
     draw.line([(48, y), (720, y)], fill=accent, width=2)
     y += 14
-    draw.text((52, y), "Description / البيان", fill=accent, font=body_font)
-    draw.text((440, y), "Qty / الكمية", fill=accent, font=body_font)
-    draw.text((575, y), "Amount / المبلغ", fill=accent, font=body_font)
+    draw.text((52, y), _shape_arabic_for_pillow("Description / البيان"), fill=accent, font=body_font)
+    draw.text((440, y), _shape_arabic_for_pillow("Qty / الكمية"), fill=accent, font=body_font)
+    draw.text((575, y), _shape_arabic_for_pillow("Amount / المبلغ"), fill=accent, font=body_font)
     y += 36
     draw.line([(48, y), (720, y)], fill=(120, 120, 120), width=1)
 
     for item in gt.line_items:
         y += 20
-        draw.text((52, y), str(item.description or ""), fill=(30, 30, 30), font=small_font)
+        draw.text((52, y), _shape_arabic_for_pillow(str(item.description or "")), fill=(30, 30, 30), font=small_font)
         draw.text((455, y), f"{item.qty:g}" if item.qty is not None else "", fill=(30, 30, 30), font=small_font)
         draw.text((585, y), f"{item.line_total:.2f}" if item.line_total is not None else "", fill=(30, 30, 30), font=small_font)
         y += 26
@@ -284,18 +392,18 @@ def _render_pillow_document(
     draw.line([(48, y), (720, y)], fill=accent, width=2)
     y += 22
     if field_states["tax_numeric"] == "present" and gt.tax_numeric is not None:
-        draw.text((52, y), f"Tax / الضريبة: {gt.tax_numeric:.2f}", fill=(20, 20, 20), font=body_font)
+        draw.text((52, y), _shape_arabic_for_pillow(f"Tax / الضريبة: {gt.tax_numeric:.2f}"), fill=(20, 20, 20), font=body_font)
         bboxes["tax_numeric"] = (48, y - 4, 520, 32)
 
     y += 46
     if field_states["total_raw"] == "present" and gt.total_raw:
-        draw.text((52, y), f"Total / الإجمالي: {gt.total_raw}", fill=(10, 10, 10), font=title_font)
+        draw.text((52, y), _shape_arabic_for_pillow(f"Total / الإجمالي: {gt.total_raw}"), fill=(10, 10, 10), font=title_font)
         bboxes["total_raw"] = (48, y - 4, 600, 36)
         bboxes["total_numeric"] = (48, y - 4, 600, 36)
 
     y += 70
     if field_states["handwritten_note"] == "present" and gt.handwritten_note:
-        draw.text((52, y), f"Note / ملاحظة: {gt.handwritten_note}", fill=(35, 55, 130), font=body_font)
+        draw.text((52, y), _shape_arabic_for_pillow(f"Note / ملاحظة: {gt.handwritten_note}"), fill=(35, 55, 130), font=body_font)
         bboxes["handwritten_note"] = (48, y - 4, 620, 32)
 
     return img, bboxes
@@ -306,6 +414,7 @@ def generate_base_document(
     template_id: str,
     seed: int = 42,
     use_weasyprint: bool = False,
+    require_weasyprint: bool = False,
 ) -> tuple[Image.Image, BenchmarkSample, dict[str, tuple[int, int, int, int]]]:
     """Generate a single L0 base document, its BenchmarkSample, and field bounding boxes."""
     if template_id not in TEMPLATE_SPECS:
@@ -413,9 +522,9 @@ def generate_base_document(
     )
 
     img_pillow, bboxes = _render_pillow_document(tpl_spec, gt_record, field_states)
-    if use_weasyprint:
+    if use_weasyprint or require_weasyprint:
         html_str = _build_html_document(tpl_spec, gt_record, field_states)
-        wp_img = _try_weasyprint_render(html_str)
+        wp_img = _try_weasyprint_render(html_str, require_weasyprint=require_weasyprint)
         if wp_img is not None:
             return wp_img, sample_l0, bboxes
 
@@ -428,12 +537,14 @@ def generate_synthetic_dataset(
     levels: tuple[DegradationLevel, ...] = ("L0", "L1", "L2", "L3"),
     seed: int = 42,
     use_weasyprint: bool = False,
+    require_weasyprint: bool = False,
 ) -> list[BenchmarkSample]:
     """Generate paired L0-L3 synthetic dataset, font_manifest.json, and samples.jsonl."""
     output_dir = Path(output_dir)
     images_dir = output_dir / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
-    write_font_manifest(output_dir)
+    renderer = "weasyprint" if require_weasyprint else ("weasyprint" if use_weasyprint and _try_weasyprint_render("<html></html>") is not None else "pillow_reshaped")
+    write_font_manifest(output_dir, renderer=renderer)
 
     template_ids = list(TEMPLATE_SPECS.keys())
     samples: list[BenchmarkSample] = []
@@ -449,6 +560,7 @@ def generate_synthetic_dataset(
                 template_id=template_id,
                 seed=doc_seed,
                 use_weasyprint=use_weasyprint,
+                require_weasyprint=require_weasyprint,
             )
 
             for lvl_idx, level in enumerate(levels):

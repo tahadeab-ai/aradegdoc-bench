@@ -20,8 +20,8 @@
 \title{\textbf{AraDegDoc-Bench: Abstention-Calibrated Structured JSON Extraction for Degraded Bilingual Arabic Documents}}
 
 \author{
-  Taha Dhiab \\
-  \texttt{tahadeab201@gmail.com} \\
+  Taha Mohammed Mohammed Saleh Dhiab \\
+  \texttt{tahadeab60@gmail.com} \\
   GitHub: \href{https://github.com/tahadeab-ai/aradegdoc-bench}{\texttt{tahadeab-ai/aradegdoc-bench}} \quad
   Hugging Face: \href{https://huggingface.co/tahadhiab}{\texttt{tahadhiab}}
 }
@@ -50,9 +50,9 @@ Existing Arabic OCR benchmarks focus primarily on plain-text transcription or cl
 
 \section{Related Work}
 
-Recent document benchmarks have advanced Arabic OCR and structured extraction along orthogonal axes. \citet{kitabbench2025} (\texttt{KITAB-Bench}) provides a broad multi-domain Arabic OCR suite, while \citet{qariocr2025} (\texttt{QARI-OCR}) and \citet{nuqta2026} (\texttt{Nuqta-Arabic-OCR-4B}) push open-weight Arabic text recognition. In historical manuscripts, \citet{farazi2026manuscript} (\texttt{arXiv:2608.22366}) studies manuscript OCR alongside a 16-page metadata JSON pilot, whereas \textbf{AraDegDoc-Bench} targets modern bilingual business documents at scale with paired \texttt{L0}--\texttt{L3} degradations.
+Recent document benchmarks have advanced Arabic OCR and structured extraction along orthogonal axes. \citet{heakl2025kitab} (\texttt{KITAB-Bench}) provides a broad multi-domain Arabic OCR suite, while \citet{wasfy2025qari} (\texttt{QARI-OCR}) and \citet{nuqta2026ocr} (\texttt{Nuqta-Arabic-OCR-4B}) push open-weight Arabic text recognition. In historical manuscripts, \citet{farazi2026manuscript} (\texttt{arXiv:2608.22366}) studies manuscript OCR alongside a 16-page metadata JSON pilot, whereas \textbf{AraDegDoc-Bench} targets modern bilingual business documents at scale with paired \texttt{L0}--\texttt{L3} degradations.
 
-On the structured extraction and robustness side, \citet{extractbench2026} (\texttt{ExtractBench}) formalizes symmetric null scoring for JSON schemas, \citet{mdpbench2026} (\texttt{MDPBench}) evaluates multi-document layout diversity, and \citet{wilddoc2025} (\texttt{WildDoc}) benchmarks unconstrained capture conditions. \citet{nuextract32026} (\texttt{NuExtract3}) introduces schema-guided multilingual extraction, and \citet{qwen352026} provides strong compact VLM backbones. Finally, \citet{readalike2026} (\texttt{Read-Alike Test}) highlights shortcut reliance in document VLMs, and \citet{coru2024} (\texttt{CORU}) and \citet{ledgerlens2026} (\texttt{LedgerLens}) supply real-world Arabic and bilingual receipt corpora. \textbf{AraDegDoc-Bench} unifies these threads by combining paired degradation curves, explicit 3-state abstention, and strict numeral-script preservation under a frozen scorer.
+On the structured extraction and robustness side, \citet{zhang2026extractbench} (\texttt{ExtractBench}) formalizes symmetric null scoring for JSON schemas, \citet{li2026mdpbench} (\texttt{MDPBench}) evaluates multi-document layout diversity, and \citet{wang2025wilddoc} (\texttt{WildDoc}) benchmarks unconstrained capture conditions. \citet{nuextract3} (\texttt{NuExtract3}) introduces schema-guided multilingual extraction, and \citet{qwen2026} provides strong compact VLM backbones. Finally, \citet{hotta2026readalike} (\texttt{Read-Alike Test}) highlights shortcut reliance in document VLMs, and \citet{coru2024receiptsense} (\texttt{CORU}) and \citet{ledgerlens2026} (\texttt{LedgerLens}) supply real-world Arabic and bilingual receipt corpora. \textbf{AraDegDoc-Bench} unifies these threads by combining paired degradation curves, explicit 3-state abstention, and strict numeral-script preservation under a frozen scorer.
 
 \section{AraDegDoc-Bench Design}
 
@@ -91,7 +91,7 @@ To prevent memorization of templates or vendor headers, \texttt{assign\_disjoint
 
 All evaluations run against the immutable \texttt{src/aradegdoc/eval/} package tagged \texttt{v0.1.0-eval-freeze}. Predictions are submitted as UTF-8 JSONL rows containing \texttt{sample\_id} and raw \texttt{prediction} strings; duplicate, missing, or unknown IDs are rejected, while malformed JSON or schema-invalid outputs are penalized in \texttt{json\_parse\_rate} and \texttt{schema\_valid\_rate} rather than silently dropped.
 
-Following \citet{extractbench2026}, scalar key-value pairs use symmetric null scoring:
+Following \citet{zhang2026extractbench}, scalar key-value pairs use symmetric null scoring:
 \begin{itemize}
     \item \textbf{True Positive (TP)}: Both ground truth and prediction are non-null and match after whitespace/punctuation normalization (preserving numeral script).
     \item \textbf{True Negative (TN)}: Both are \texttt{null}.
@@ -111,6 +111,7 @@ We evaluate four zero-shot baselines—\texttt{pytesseract-ara+eng} (regex), \te
 \caption{Main benchmark results on \texttt{test\_paired} ($n=364$, 91 clusters) with 95\% Cluster Bootstrap CIs.}
 \label{tab:test_paired}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 \textbf{Model} & \textbf{KV-F1 [95\% CI]} & \textbf{Over-Ext [95\% CI]} & \textbf{False Abst [95\% CI]} & \textbf{NumErr} & \textbf{SchemaValid} & \textbf{VRAM (GB)} \\
@@ -122,7 +123,8 @@ We evaluate four zero-shot baselines—\texttt{pytesseract-ara+eng} (regex), \te
 \midrule
 \textbf{\texttt{AraDegDoc-VLM-2B}} & \textbf{0.6369} [0.6106, 0.6638] & \textbf{0.0272} [0.0204, 0.0345] & \textbf{0.0003} [0.0000, 0.0011] & \textbf{0.0000} & \textbf{1.0000} & \textbf{4.997} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 \subsection{Main Results on \texttt{test\_paired}}
@@ -156,6 +158,7 @@ Applying \texttt{UnsharpMask} at inference time boosts \texttt{L2} KV-F1 by $+5.
 \caption{Per-level \texttt{L0}--\texttt{L3} breakdown and \texttt{UnsharpMask} ablation for \texttt{AraDegDoc-VLM-2B}.}
 \label{tab:ablation}
 \small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Setting / Level} & \textbf{KV-F1} & \textbf{OE (Overall)} & \textbf{OE (Illeg.)} & \textbf{FA} \\
@@ -169,7 +172,8 @@ Raw \texttt{L3} & 0.6815 & 0.0799 & 0.0000 & 0.0016 \\
 \texttt{UnsharpMask} \texttt{L3} & 0.7213 & 0.0799 & 0.0000 & 0.0016 \\
 \textbf{\texttt{UnsharpMask} \texttt{L2+L3}} & \textbf{0.7049} & \textbf{0.0486} & \textbf{0.0000} & \textbf{0.0007} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[t]
@@ -187,6 +191,7 @@ To test real-world transfer without synthetic bias, we evaluate all models on \t
 \caption{Out-of-distribution \texttt{test\_real} (\texttt{LedgerLens}, $n=100$) results.}
 \label{tab:test_real}
 \small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Model} & \textbf{KV-F1 [95\% CI]} & \textbf{OE} & \textbf{FA} & \textbf{NumErr} \\
@@ -197,14 +202,15 @@ To test real-world transfer without synthetic bias, we evaluate all models on \t
 \texttt{pytesseract} & 0.3307 [0.3187, 0.3416] & \textbf{0.1333} & 0.6288 & 0.0000 \\
 \texttt{AraDegDoc-VLM} & 0.2778 [0.2518, 0.3060] & 0.9500 & 0.1963 & 0.0211 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \textbf{Domain-Shift Analysis:} Because \texttt{AraDegDoc-VLM-2B} was LoRA-adapted exclusively on synthetic \texttt{train} templates, it overfit to synthetic layout priors and receipt field density, over-emitting verbose outputs (\texttt{mean\_length\_ratio} $=2.4296$) on unseen \texttt{LedgerLens} thermal receipts where many schema fields are absent. This honest negative OOD result demonstrates that abstention calibration on synthetic pairs does not automatically transfer across unseen real-world receipt distributions without mixing real-domain negatives into training.
 
 \section{Limitations, Ethics \& Reproducibility}
 
-\textbf{Limitations:} Our current release relies on synthetic paired renderings for training and \texttt{test\_paired}, with \texttt{test\_real} limited to 100 \texttt{LedgerLens} receipts. Future work will incorporate human-written Arabic forms, \citet{readalike2026}-style visual-textual shortcut checks, and mixed real-synthetic LoRA replay to close the \texttt{test\_real} gap.
+\textbf{Limitations:} Our current release relies on synthetic paired renderings for training and \texttt{test\_paired}, with \texttt{test\_real} limited to 100 \texttt{LedgerLens} receipts. Future work will incorporate human-written Arabic forms, \citet{hotta2026readalike}-style visual-textual shortcut checks, and mixed real-synthetic LoRA replay to close the \texttt{test\_real} gap.
 
 \textbf{Ethics \& Privacy:} All synthetic documents use generated non-PII entities (\texttt{consent\_redacted=True}). No personally identifiable information or private tokens are stored in code, datasets, or model weights.
 

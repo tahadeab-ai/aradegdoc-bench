@@ -6,6 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "aradegdoc"
 version = "0.1.0"
 description = "AraDegDoc-Bench: Benchmark for Arabic degraded document understanding."
+authors = [
+    { name = "Taha Mohammed Mohammed Saleh Dhiab", email = "tahadeab60@gmail.com" },
+]
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -16,6 +19,8 @@ dependencies = [
     "huggingface-hub>=0.25",
     "pillow>=10.0",
     "matplotlib>=3.8",
+    "arabic-reshaper>=3.0",
+    "python-bidi>=0.6",
 ]
 
 [project.optional-dependencies]
