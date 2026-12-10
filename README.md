@@ -132,7 +132,7 @@ python -m aradegdoc.eval smoke-local/samples.jsonl smoke-local/predictions.jsonl
 ```bibtex
 @misc{dhiab2026aradegdoc,
   title  = {AraDegDoc-Bench: Abstention-Calibrated Structured JSON Extraction for Degraded Bilingual Arabic Documents},
-  author = {Dhiab, Taha},
+  author = {Dhiab, Taha Mohammed Mohammed Saleh},
   year   = {2026},
   url    = {https://github.com/tahadeab-ai/aradegdoc-bench}
 }

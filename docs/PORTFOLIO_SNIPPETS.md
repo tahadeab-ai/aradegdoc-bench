@@ -1,5 +1,6 @@
 # Portfolio Snippets (Verified Metrics Only)
 
+Author: Taha Mohammed Mohammed Saleh Dhiab (`tahadeab60@gmail.com`)
 All metrics below are directly sourced from `artifacts/*_summary.json`.
 
 ## Industry 1-Page CV (3 Bullets)
