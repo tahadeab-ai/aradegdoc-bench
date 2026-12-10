@@ -21,6 +21,7 @@
 | Run | Split | KV-F1 | Over-Ext (Overall) | False Abstention | Numeral Script Err |
 | --- | --- | --- | --- | --- | --- |
 | tahadhiab/aradegdoc-vlm | test_paired | 0.6369 | 0.0272 | 0.0003 | 0.0000 |
+| tahadhiab/aradegdoc-vlm | test_paired_L2_L3 | 0.7049 | 0.0486 | 0.0007 | 0.0000 |
 | numind/NuExtract3 | test_paired | 0.5430 | 0.2680 | 0.2352 | 0.0000 |
 | Qwen/Qwen3.5-2B | test_paired | 0.3922 | 0.3084 | 0.2080 | 0.1399 |
 | Qwen/Qwen3-VL-4B-Instruct | test_paired | 0.3842 | 0.2390 | 0.1933 | 0.0252 |

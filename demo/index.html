@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AraDegDoc-Bench — Interactive Degradation &amp; Abstention Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Frozen Eval v0.1.0 • Paired L0–L3 Benchmark</div>
+      <h1>AraDegDoc-Bench Interactive Explorer</h1>
+      <p class="subtitle">
+        Comparing zero-shot <strong>Qwen/Qwen3.5-2B</strong> vs fine-tuned <strong>AraDegDoc-VLM-2B (16-bit LoRA)</strong>
+        on Arabic/bilingual degraded documents — isolating visual degradation, numeral script preservation (<code>٠-٩</code> vs <code>0-9</code>),
+        and calibrated <code>null</code> abstention.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/tahadeab-ai/aradegdoc-bench" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://www.kaggle.com/code/tahadhiab/aradegdoc-phase-4-train-qwen3-5-2b-lora-t4x2" target="_blank" rel="noopener">Run on Kaggle T4×2</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Benchmark Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">KV-F1 (test_paired)</div>
+        <div class="kpi-value">0.3922 → <span class="accent">0.6369</span></div>
+        <div class="kpi-delta">+0.2447 (+62.4% rel.)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Over-Extraction Rate</div>
+        <div class="kpi-value">0.3084 → <span class="accent">0.0272</span></div>
+        <div class="kpi-delta">11.3× reduction (0.0000 on illegible)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">False Abstention Rate</div>
+        <div class="kpi-value">0.2080 → <span class="accent">0.0003</span></div>
+        <div class="kpi-delta">Near-zero false nulls</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Numeral Script Error</div>
+        <div class="kpi-value">0.1399 → <span class="accent">0.0000</span></div>
+        <div class="kpi-delta">100% Arabic-Indic fidelity</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <span class="filter-label">Filter by Degradation Level:</span>
+      <div class="filter-group" id="level-filters">
+        <button class="filter-btn active" data-level="ALL">All Levels</button>
+        <button class="filter-btn" data-level="L0">L0 (Clean)</button>
+        <button class="filter-btn" data-level="L1">L1 (Scan)</button>
+        <button class="filter-btn" data-level="L2">L2 (Mobile)</button>
+        <button class="filter-btn" data-level="L3">L3 (Occluded)</button>
+      </div>
+    </section>
+
+    <section id="examples-container" class="examples-list"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      AraDegDoc-Bench • MIT License • All metrics verified under frozen <code>v0.1.0-eval-freeze</code>.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
