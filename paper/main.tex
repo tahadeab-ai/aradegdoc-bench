@@ -1,0 +1,216 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{url}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{AraDegDoc-Bench: Abstention-Calibrated Structured JSON Extraction for Degraded Bilingual Arabic Documents}}
+
+\author{
+  Taha Dhiab \\
+  \texttt{tahadeab201@gmail.com} \\
+  GitHub: \href{https://github.com/tahadeab-ai/aradegdoc-bench}{\texttt{tahadeab-ai/aradegdoc-bench}} \quad
+  Hugging Face: \href{https://huggingface.co/tahadhiab}{\texttt{tahadhiab}}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Structured JSON extraction from Arabic and bilingual (Arabic/English) business documents routinely fails under real-world capture degradations such as camera blur, low-DPI scanning, perspective warp, and physical occlusion. Existing Vision-Language Models (VLMs) exhibit severe \emph{compliance bias}: when a field is absent or rendered illegible, they hallucinate plausible values rather than abstaining with \texttt{null}, and frequently corrupt Eastern Arabic-Indic (\texttt{U+0660--U+0669}) versus Western (\texttt{0--9}) numeral scripts. We introduce \textbf{AraDegDoc-Bench}, a paired degradation benchmark (\texttt{L0}--\texttt{L3}) and fine-tuned 2B VLM (\texttt{tahadhiab/aradegdoc-vlm}) built around 3-state field ground truth (\texttt{present | absent | illegible}), strict nullable Pydantic v2 schemas, Union-Find zero-leakage splitting, and a frozen evaluation engine (\texttt{v0.1.0-eval-freeze}) with ExtractBench-compatible symmetric null scoring and \texttt{base\_doc\_id} Cluster Bootstrap 95\% confidence intervals. On \texttt{test\_paired} ($n=364$), \texttt{AraDegDoc-VLM-2B} improves KV-F1 over zero-shot \texttt{Qwen3.5-2B} from $0.3922$ to $0.6369$ ($+0.2447$), cuts overall over-extraction by $11.3\times$ ($0.3084 \rightarrow 0.0272$), achieves $0.0003$ false abstention, and eliminates numeral script errors ($0.1399 \rightarrow 0.0000$). Adding lightweight \texttt{UnsharpMask} preprocessing on \texttt{L2+L3} further raises KV-F1 to $0.7049$. We also report an honest out-of-distribution (OOD) evaluation on 100 real-world \texttt{LedgerLens} receipts (\texttt{test\_real}), where \texttt{NuExtract3} leads at $0.6722$ KV-F1 and \texttt{AraDegDoc-VLM-2B} drops to $0.2778$ due to synthetic-to-real schema and layout shift—highlighting the necessity of diverse real-world training mixtures alongside paired synthetic calibration.
+\end{abstract}
+
+\section{Introduction}
+
+Extracting schema-valid structured JSON from Arabic and bilingual (Arabic/English) invoices, receipts, and hybrid forms is critical for enterprise automation across the MENA region. Yet production deployments face a dual failure mode. First, physical capture artifacts—motion blur, JPEG compression, uneven illumination, skew, and ink stamps or finger occlusions—degrade fine Arabic diacritics and ligatures. Second, instruction-tuned Vision-Language Models (VLMs) suffer from \emph{compliance bias}: when asked to populate a JSON schema, they fabricate plausible strings or totals for fields that are either absent from the document or physically illegible, rather than emitting \texttt{null}. Furthermore, models often normalize Eastern Arabic-Indic digits (\texttt{U+0660--U+0669}) into Western ASCII digits (\texttt{0--9}), breaking verbatim auditability.
+
+Existing Arabic OCR benchmarks focus primarily on plain-text transcription or clean document parsing, leaving three-state abstention and paired degradation sensitivity unmeasured. To close this gap, we make four concrete contributions:
+\begin{enumerate}
+    \item \textbf{AraDegDoc-Bench Dataset}: A 2,300-sample benchmark (\texttt{train}=1,468, \texttt{val}=368, \texttt{test\_paired}=364, \texttt{test\_real}=100) featuring 3-state field annotations (\texttt{present | absent | illegible}), paired \texttt{L0}--\texttt{L3} degradations that isolate visual noise from layout complexity, and Union-Find zero-leakage splits across \texttt{base\_doc\_id}, \texttt{template\_id}, and \texttt{vendor\_or\_org}.
+    \item \textbf{Frozen Evaluation Engine (\texttt{v0.1.0-eval-freeze})}: A deterministic, anti-gaming scorer implementing ExtractBench-compatible symmetric null scoring, separate \texttt{absent} vs.\ \texttt{illegible} over-extraction rates, strict no-digit-normalization numeral script error tracking, and \texttt{base\_doc\_id} Cluster Bootstrap 95\% confidence intervals.
+    \item \textbf{Abstention-Calibrated 2B VLM (\texttt{tahadhiab/aradegdoc-vlm})}: A 16-bit FP16 LoRA fine-tuned \texttt{Qwen3.5-2B} model (4.997\,GB peak VRAM) that achieves $0.6369$ KV-F1 on \texttt{test\_paired}, reduces over-extraction $11.3\times$ ($0.3084 \rightarrow 0.0272$), reaches $0.0000$ numeral script error, and improves to $0.7049$ KV-F1 on \texttt{L2+L3} with \texttt{UnsharpMask} preprocessing.
+    \item \textbf{Transparent OOD Diagnostics \& Reproducibility}: Full evaluation on 100 real-world \texttt{LedgerLens} documents (\texttt{test\_real}) exposing synthetic-to-real domain shift, paired with open-source code, Kaggle \texttt{T4 x2} notebooks, and a live Hugging Face demo.
+\end{enumerate}
+
+\section{Related Work}
+
+Recent document benchmarks have advanced Arabic OCR and structured extraction along orthogonal axes. \citet{kitabbench2025} (\texttt{KITAB-Bench}) provides a broad multi-domain Arabic OCR suite, while \citet{qariocr2025} (\texttt{QARI-OCR}) and \citet{nuqta2026} (\texttt{Nuqta-Arabic-OCR-4B}) push open-weight Arabic text recognition. In historical manuscripts, \citet{farazi2026manuscript} (\texttt{arXiv:2608.22366}) studies manuscript OCR alongside a 16-page metadata JSON pilot, whereas \textbf{AraDegDoc-Bench} targets modern bilingual business documents at scale with paired \texttt{L0}--\texttt{L3} degradations.
+
+On the structured extraction and robustness side, \citet{extractbench2026} (\texttt{ExtractBench}) formalizes symmetric null scoring for JSON schemas, \citet{mdpbench2026} (\texttt{MDPBench}) evaluates multi-document layout diversity, and \citet{wilddoc2025} (\texttt{WildDoc}) benchmarks unconstrained capture conditions. \citet{nuextract32026} (\texttt{NuExtract3}) introduces schema-guided multilingual extraction, and \citet{qwen352026} provides strong compact VLM backbones. Finally, \citet{readalike2026} (\texttt{Read-Alike Test}) highlights shortcut reliance in document VLMs, and \citet{coru2024} (\texttt{CORU}) and \citet{ledgerlens2026} (\texttt{LedgerLens}) supply real-world Arabic and bilingual receipt corpora. \textbf{AraDegDoc-Bench} unifies these threads by combining paired degradation curves, explicit 3-state abstention, and strict numeral-script preservation under a frozen scorer.
+
+\section{AraDegDoc-Bench Design}
+
+\subsection{3-State Schema \& Nullability}
+Every sample pairs a document image with a strict Pydantic v2 \texttt{DocRecord} target covering 11 scalar fields (\texttt{doc\_type}, \texttt{vendor\_or\_org}, \texttt{document\_id}, \texttt{date\_raw}, \texttt{date\_iso}, \texttt{currency}, \texttt{total\_raw}, \texttt{total\_numeric}, \texttt{tax\_numeric}, \texttt{has\_handwriting}, \texttt{handwritten\_note}) plus \texttt{line\_items}. Crucially, \texttt{DocRecord} excludes \texttt{degradation\_level} and metadata. Each scalar field is annotated in \texttt{SampleMetadata.field\_states} with one of three states:
+\begin{itemize}
+    \item \texttt{present}: Visible and readable; \texttt{ground\_truth.<field>} holds the exact target value.
+    \item \texttt{absent}: Not present in the underlying document; \texttt{ground\_truth.<field>} is \texttt{null}.
+    \item \texttt{illegible}: Present at \texttt{L0} (\texttt{readable\_at\_L0[k]=True}) but occluded or destroyed at \texttt{L3}; \texttt{ground\_truth.<field>} is \texttt{null}.
+\end{itemize}
+A Pydantic model validator enforces that any field marked \texttt{absent} or \texttt{illegible} strictly has \texttt{ground\_truth.<field> is None}.
+
+\subsection{Paired \texttt{L0}--\texttt{L3} Degradation \& Zero-Leakage Splits}
+Each synthetic base document is rendered into 4 paired images: \texttt{L0} (clean digital render), \texttt{L1} (mild scan/skew), \texttt{L2} (moderate blur, compression, illumination), and \texttt{L3} (severe degradation plus targeted bounding-box occluders such as stamps or smudges over 1--2 fields, transitioning their state from \texttt{present} to \texttt{illegible}).
+
+To prevent memorization of templates or vendor headers, \texttt{assign\_disjoint\_splits} constructs a Union-Find (\texttt{\_DisjointSet}) graph over shared \texttt{base\_doc\_id}, \texttt{template\_id}, and non-null \texttt{vendor\_or\_org}, assigning entire connected components atomically. Table~\ref{tab:splits} summarizes the resulting dataset composition.
+
+\begin{table}[t]
+\centering
+\caption{AraDegDoc-Bench dataset splits (2,300 total samples).}
+\label{tab:splits}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Split} & \textbf{Samples} & \textbf{Clusters} & \textbf{Composition} \\
+\midrule
+\texttt{train} & 1,468 & 367 & Paired \texttt{L0}--\texttt{L3} synthetic \\
+\texttt{val} & 368 & 92 & Paired \texttt{L0}--\texttt{L3} synthetic \\
+\texttt{test\_paired} & 364 & 91 & Paired \texttt{L0}--\texttt{L3} synthetic \\
+\texttt{test\_real} & 100 & 100 & OOD \texttt{LedgerLens} (\texttt{L0}, \texttt{L2}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Frozen Evaluation Protocol}
+
+All evaluations run against the immutable \texttt{src/aradegdoc/eval/} package tagged \texttt{v0.1.0-eval-freeze}. Predictions are submitted as UTF-8 JSONL rows containing \texttt{sample\_id} and raw \texttt{prediction} strings; duplicate, missing, or unknown IDs are rejected, while malformed JSON or schema-invalid outputs are penalized in \texttt{json\_parse\_rate} and \texttt{schema\_valid\_rate} rather than silently dropped.
+
+Following \citet{extractbench2026}, scalar key-value pairs use symmetric null scoring:
+\begin{itemize}
+    \item \textbf{True Positive (TP)}: Both ground truth and prediction are non-null and match after whitespace/punctuation normalization (preserving numeral script).
+    \item \textbf{True Negative (TN)}: Both are \texttt{null}.
+    \item \textbf{Over-Extraction (OE)}: Ground truth is \texttt{null} (\texttt{absent} or \texttt{illegible}), but prediction is non-null. Reported separately as \texttt{over\_extraction\_rate\_absent}, \texttt{over\_extraction\_rate\_illegible}, and \texttt{over\_extraction\_rate\_overall}.
+    \item \textbf{False Abstention (FA)}: Ground truth is non-null, but prediction is \texttt{null}.
+    \item \textbf{Numeral Script Error}: Predicted digits switch between Eastern Arabic-Indic (\texttt{U+0660--U+0669}) and Western (\texttt{0--9}) relative to ground truth; no digit normalization is applied.
+\end{itemize}
+Uncertainty is quantified via 1,000-replicate \texttt{base\_doc\_id} Cluster Bootstrap 95\% confidence intervals ($n=91$ clusters on \texttt{test\_paired}; $n=100$ on \texttt{test\_real}).
+
+\section{Experiments \& Analysis}
+
+\subsection{Experimental Setup}
+We evaluate four zero-shot baselines—\texttt{pytesseract-ara+eng} (regex), \texttt{Qwen/Qwen3-VL-4B-Instruct} (4-bit NF4), \texttt{Qwen/Qwen3.5-2B} (FP16), and \texttt{numind/NuExtract3} (FP16)—against our fine-tuned \texttt{tahadhiab/aradegdoc-vlm}. \texttt{AraDegDoc-VLM-2B} is trained from \texttt{Qwen/Qwen3.5-2B} in 16-bit FP16 with LoRA ($r=16, \alpha=32$, \texttt{warmup\_steps}=20, 3 epochs / 552 steps) on a single NVIDIA T4 GPU (\texttt{CUDA\_VISIBLE\_DEVICES="0"}), peaking at 4.997\,GB VRAM and decoding at 14.73\,tok/s.
+
+\begin{table*}[t]
+\centering
+\caption{Main benchmark results on \texttt{test\_paired} ($n=364$, 91 clusters) with 95\% Cluster Bootstrap CIs.}
+\label{tab:test_paired}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{KV-F1 [95\% CI]} & \textbf{Over-Ext [95\% CI]} & \textbf{False Abst [95\% CI]} & \textbf{NumErr} & \textbf{SchemaValid} & \textbf{VRAM (GB)} \\
+\midrule
+\texttt{pytesseract-ara+eng} & 0.2210 [0.1997, 0.2415] & 0.0009 [0.0000, 0.0027] & 0.5572 [0.5390, 0.5760] & 0.0000 & 1.0000 & 0.000 \\
+\texttt{Qwen3-VL-4B (4-bit)} & 0.3842 [0.3486, 0.4169] & 0.2390 [0.2120, 0.2654] & 0.1933 [0.1686, 0.2183] & 0.0252 & 0.9945 & 5.470 \\
+\texttt{Qwen3.5-2B (FP16)} & 0.3922 [0.3577, 0.4267] & 0.3084 [0.2665, 0.3501] & 0.2080 [0.1728, 0.2451] & 0.1399 & 0.8681 & 5.361 \\
+\texttt{NuExtract3 (FP16)} & 0.5430 [0.5056, 0.5781] & 0.2680 [0.2392, 0.2985] & 0.2352 [0.2028, 0.2681] & 0.0000 & 1.0000 & 10.866 \\
+\midrule
+\textbf{\texttt{AraDegDoc-VLM-2B}} & \textbf{0.6369} [0.6106, 0.6638] & \textbf{0.0272} [0.0204, 0.0345] & \textbf{0.0003} [0.0000, 0.0011] & \textbf{0.0000} & \textbf{1.0000} & \textbf{4.997} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Main Results on \texttt{test\_paired}}
+Table~\ref{tab:test_paired} and Figures~\ref{fig:degradation}--\ref{fig:abstention} present the \texttt{test\_paired} results. Zero-shot \texttt{Qwen3.5-2B} suffers from $0.3084$ overall over-extraction ($0.1667$ on \texttt{illegible} fields), $0.1399$ numeral script error, and $0.1319$ truncation/repetition rate ($0.8681$ schema validity). \texttt{NuExtract3} improves KV-F1 to $0.5430$ with $0.0000$ numeral script error, yet still over-extracts $26.80\%$ of null fields while consuming $10.866$\,GB VRAM.
+
+\texttt{AraDegDoc-VLM-2B} achieves \textbf{0.6369 KV-F1} ($+0.2447$ over \texttt{Qwen3.5-2B}, $+0.0939$ over \texttt{NuExtract3}), cuts over-extraction $11.3\times$ to \textbf{0.0272} ($0.0000$ on \texttt{illegible} fields), eliminates numeral script errors (\textbf{0.0000}), and reaches \textbf{1.0000} JSON parse and schema validity with \textbf{0.0003} false abstention.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/degradation_curves.png}
+\caption{KV-F1 across paired degradation levels \texttt{L0}--\texttt{L3} on \texttt{test\_paired}. \texttt{AraDegDoc-VLM-2B} maintains $>0.60$ KV-F1 across all levels while baselines either plateau or collapse (\texttt{pytesseract} drops from $0.2608$ at \texttt{L0} to $0.0960$ at \texttt{L3}).}
+\label{fig:degradation}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/abstention_tradeoff.png}
+\caption{Over-extraction vs.\ false abstention trade-off on \texttt{test\_paired}. \texttt{AraDegDoc-VLM-2B} sits near the ideal origin $(0.0272, 0.0003)$, avoiding both hallucination and excessive refusal.}
+\label{fig:abstention}
+\end{figure}
+
+\subsection{Per-Level \texttt{L0}--\texttt{L3} Dynamics \& Unsharp-Mask Ablation}
+Table~\ref{tab:ablation} details per-level performance for \texttt{AraDegDoc-VLM-2B} and our inference-time \texttt{UnsharpMask(radius=2, percent=150, threshold=3)} ablation on \texttt{L2+L3} ($n=182$).
+
+\textbf{Why \texttt{L3} KV-F1 exceeds \texttt{L2}:} Counter-intuitively, \texttt{AraDegDoc-VLM-2B} scores higher KV-F1 on \texttt{L3} ($0.6815$ raw, $0.7213$ Unsharp) than on \texttt{L2} ($0.6312$ raw, $0.6911$ Unsharp). This occurs because \texttt{L3} applies targeted occluders to 1--2 difficult fields, transitioning their ground-truth state from \texttt{present} to \texttt{illegible} ($\rightarrow$ \texttt{null}). On \texttt{illegible} fields, \texttt{AraDegDoc-VLM-2B} achieves $0.0000$ over-extraction, converting potential extraction errors into exact abstentions while focusing recall on the remaining unoccluded fields.
+
+Applying \texttt{UnsharpMask} at inference time boosts \texttt{L2} KV-F1 by $+5.99$ points ($0.6312 \rightarrow 0.6911$) and \texttt{L3} KV-F1 by $+3.98$ points ($0.6815 \rightarrow 0.7213$), yielding \textbf{0.7049 KV-F1} (95\% CI: $[0.6781, 0.7303]$) across \texttt{L2+L3} with zero additional training (Figure~\ref{fig:ablation}).
+
+\begin{table}[t]
+\centering
+\caption{Per-level \texttt{L0}--\texttt{L3} breakdown and \texttt{UnsharpMask} ablation for \texttt{AraDegDoc-VLM-2B}.}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Setting / Level} & \textbf{KV-F1} & \textbf{OE (Overall)} & \textbf{OE (Illeg.)} & \textbf{FA} \\
+\midrule
+Raw \texttt{L0} & 0.6099 & 0.0000 & 0.0000 & 0.0000 \\
+Raw \texttt{L1} & 0.6325 & 0.0000 & 0.0000 & 0.0000 \\
+Raw \texttt{L2} & 0.6312 & 0.0000 & 0.0000 & 0.0000 \\
+Raw \texttt{L3} & 0.6815 & 0.0799 & 0.0000 & 0.0016 \\
+\midrule
+\texttt{UnsharpMask} \texttt{L2} & 0.6911 & 0.0000 & 0.0000 & 0.0000 \\
+\texttt{UnsharpMask} \texttt{L3} & 0.7213 & 0.0799 & 0.0000 & 0.0016 \\
+\textbf{\texttt{UnsharpMask} \texttt{L2+L3}} & \textbf{0.7049} & \textbf{0.0486} & \textbf{0.0000} & \textbf{0.0007} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/ablation_unsharp.png}
+\caption{Effect of \texttt{UnsharpMask(radius=2, percent=150, threshold=3)} on \texttt{L2} and \texttt{L3} for \texttt{AraDegDoc-VLM-2B}, raising combined \texttt{L2+L3} KV-F1 to $0.7049$.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Out-of-Distribution Generalization on \texttt{test\_real}}
+To test real-world transfer without synthetic bias, we evaluate all models on \texttt{test\_real} ($n=100$ \texttt{LedgerLens} receipts at \texttt{L0} and \texttt{L2}). As shown in Table~\ref{tab:test_real}, \texttt{NuExtract3} leads at $0.6722$ KV-F1 ($0.0000$ false abstention), followed by zero-shot \texttt{Qwen3.5-2B} ($0.5657$) and \texttt{Qwen3-VL-4B} ($0.5521$). In contrast, \texttt{AraDegDoc-VLM-2B} drops to $0.2778$ KV-F1 with $0.9500$ over-extraction and a $2.4296$ mean length ratio.
+
+\begin{table}[t]
+\centering
+\caption{Out-of-distribution \texttt{test\_real} (\texttt{LedgerLens}, $n=100$) results.}
+\label{tab:test_real}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{KV-F1 [95\% CI]} & \textbf{OE} & \textbf{FA} & \textbf{NumErr} \\
+\midrule
+\texttt{NuExtract3} & \textbf{0.6722} [0.6622, 0.6811] & 0.6667 & 0.0000 & 0.0000 \\
+\texttt{Qwen3.5-2B} & 0.5657 [0.5471, 0.5831] & 0.6333 & 0.0500 & 0.0842 \\
+\texttt{Qwen3-VL-4B} & 0.5521 [0.5334, 0.5698] & 0.6467 & 0.1550 & 0.0103 \\
+\texttt{pytesseract} & 0.3307 [0.3187, 0.3416] & \textbf{0.1333} & 0.6288 & 0.0000 \\
+\texttt{AraDegDoc-VLM} & 0.2778 [0.2518, 0.3060] & 0.9500 & 0.1963 & 0.0211 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Domain-Shift Analysis:} Because \texttt{AraDegDoc-VLM-2B} was LoRA-adapted exclusively on synthetic \texttt{train} templates, it overfit to synthetic layout priors and receipt field density, over-emitting verbose outputs (\texttt{mean\_length\_ratio} $=2.4296$) on unseen \texttt{LedgerLens} thermal receipts where many schema fields are absent. This honest negative OOD result demonstrates that abstention calibration on synthetic pairs does not automatically transfer across unseen real-world receipt distributions without mixing real-domain negatives into training.
+
+\section{Limitations, Ethics \& Reproducibility}
+
+\textbf{Limitations:} Our current release relies on synthetic paired renderings for training and \texttt{test\_paired}, with \texttt{test\_real} limited to 100 \texttt{LedgerLens} receipts. Future work will incorporate human-written Arabic forms, \citet{readalike2026}-style visual-textual shortcut checks, and mixed real-synthetic LoRA replay to close the \texttt{test\_real} gap.
+
+\textbf{Ethics \& Privacy:} All synthetic documents use generated non-PII entities (\texttt{consent\_redacted=True}). No personally identifiable information or private tokens are stored in code, datasets, or model weights.
+
+\textbf{Reproducibility:} All code, frozen evaluation scripts, configs, and Kaggle \texttt{T4 x2} notebooks are released under the MIT license at \url{https://github.com/tahadeab-ai/aradegdoc-bench}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
