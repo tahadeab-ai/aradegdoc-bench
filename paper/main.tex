@@ -56,7 +56,7 @@ On the structured extraction and robustness side, \citet{extractbench2026} (\tex
 
 \section{AraDegDoc-Bench Design}
 
-\subsection{3-State Schema & Nullability}
+\subsection{3-State Schema \& Nullability}
 Every sample pairs a document image with a strict Pydantic v2 \texttt{DocRecord} target covering 11 scalar fields (\texttt{doc\_type}, \texttt{vendor\_or\_org}, \texttt{document\_id}, \texttt{date\_raw}, \texttt{date\_iso}, \texttt{currency}, \texttt{total\_raw}, \texttt{total\_numeric}, \texttt{tax\_numeric}, \texttt{has\_handwriting}, \texttt{handwritten\_note}) plus \texttt{line\_items}. Crucially, \texttt{DocRecord} excludes \texttt{degradation\_level} and metadata. Each scalar field is annotated in \texttt{SampleMetadata.field\_states} with one of three states:
 \begin{itemize}
     \item \texttt{present}: Visible and readable; \texttt{ground\_truth.<field>} holds the exact target value.
@@ -65,7 +65,7 @@ Every sample pairs a document image with a strict Pydantic v2 \texttt{DocRecord}
 \end{itemize}
 A Pydantic model validator enforces that any field marked \texttt{absent} or \texttt{illegible} strictly has \texttt{ground\_truth.<field> is None}.
 
-\subsection{Paired \texttt{L0}--\texttt{L3} Degradation & Zero-Leakage Splits}
+\subsection{Paired \texttt{L0}--\texttt{L3} Degradation \& Zero-Leakage Splits}
 Each synthetic base document is rendered into 4 paired images: \texttt{L0} (clean digital render), \texttt{L1} (mild scan/skew), \texttt{L2} (moderate blur, compression, illumination), and \texttt{L3} (severe degradation plus targeted bounding-box occluders such as stamps or smudges over 1--2 fields, transitioning their state from \texttt{present} to \texttt{illegible}).
 
 To prevent memorization of templates or vendor headers, \texttt{assign\_disjoint\_splits} constructs a Union-Find (\texttt{\_DisjointSet}) graph over shared \texttt{base\_doc\_id}, \texttt{template\_id}, and non-null \texttt{vendor\_or\_org}, assigning entire connected components atomically. Table~\ref{tab:splits} summarizes the resulting dataset composition.
@@ -101,7 +101,7 @@ Following \citet{extractbench2026}, scalar key-value pairs use symmetric null sc
 \end{itemize}
 Uncertainty is quantified via 1,000-replicate \texttt{base\_doc\_id} Cluster Bootstrap 95\% confidence intervals ($n=91$ clusters on \texttt{test\_paired}; $n=100$ on \texttt{test\_real}).
 
-\section{Experiments & Analysis}
+\section{Experiments \& Analysis}
 
 \subsection{Experimental Setup}
 We evaluate four zero-shot baselines—\texttt{pytesseract-ara+eng} (regex), \texttt{Qwen/Qwen3-VL-4B-Instruct} (4-bit NF4), \texttt{Qwen/Qwen3.5-2B} (FP16), and \texttt{numind/NuExtract3} (FP16)—against our fine-tuned \texttt{tahadhiab/aradegdoc-vlm}. \texttt{AraDegDoc-VLM-2B} is trained from \texttt{Qwen/Qwen3.5-2B} in 16-bit FP16 with LoRA ($r=16, \alpha=32$, \texttt{warmup\_steps}=20, 3 epochs / 552 steps) on a single NVIDIA T4 GPU (\texttt{CUDA\_VISIBLE\_DEVICES="0"}), peaking at 4.997\,GB VRAM and decoding at 14.73\,tok/s.
@@ -144,7 +144,7 @@ Table~\ref{tab:test_paired} and Figures~\ref{fig:degradation}--\ref{fig:abstenti
 \label{fig:abstention}
 \end{figure}
 
-\subsection{Per-Level \texttt{L0}--\texttt{L3} Dynamics & Unsharp-Mask Ablation}
+\subsection{Per-Level \texttt{L0}--\texttt{L3} Dynamics \& Unsharp-Mask Ablation}
 Table~\ref{tab:ablation} details per-level performance for \texttt{AraDegDoc-VLM-2B} and our inference-time \texttt{UnsharpMask(radius=2, percent=150, threshold=3)} ablation on \texttt{L2+L3} ($n=182$).
 
 \textbf{Why \texttt{L3} KV-F1 exceeds \texttt{L2}:} Counter-intuitively, \texttt{AraDegDoc-VLM-2B} scores higher KV-F1 on \texttt{L3} ($0.6815$ raw, $0.7213$ Unsharp) than on \texttt{L2} ($0.6312$ raw, $0.6911$ Unsharp). This occurs because \texttt{L3} applies targeted occluders to 1--2 difficult fields, transitioning their ground-truth state from \texttt{present} to \texttt{illegible} ($\rightarrow$ \texttt{null}). On \texttt{illegible} fields, \texttt{AraDegDoc-VLM-2B} achieves $0.0000$ over-extraction, converting potential extraction errors into exact abstentions while focusing recall on the remaining unoccluded fields.
@@ -202,7 +202,7 @@ To test real-world transfer without synthetic bias, we evaluate all models on \t
 
 \textbf{Domain-Shift Analysis:} Because \texttt{AraDegDoc-VLM-2B} was LoRA-adapted exclusively on synthetic \texttt{train} templates, it overfit to synthetic layout priors and receipt field density, over-emitting verbose outputs (\texttt{mean\_length\_ratio} $=2.4296$) on unseen \texttt{LedgerLens} thermal receipts where many schema fields are absent. This honest negative OOD result demonstrates that abstention calibration on synthetic pairs does not automatically transfer across unseen real-world receipt distributions without mixing real-domain negatives into training.
 
-\section{Limitations, Ethics & Reproducibility}
+\section{Limitations, Ethics \& Reproducibility}
 
 \textbf{Limitations:} Our current release relies on synthetic paired renderings for training and \texttt{test\_paired}, with \texttt{test\_real} limited to 100 \texttt{LedgerLens} receipts. Future work will incorporate human-written Arabic forms, \citet{readalike2026}-style visual-textual shortcut checks, and mixed real-synthetic LoRA replay to close the \texttt{test\_real} gap.
 
