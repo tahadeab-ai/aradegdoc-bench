@@ -98,7 +98,7 @@ def test_require_weasyprint_raises_when_unavailable(monkeypatch: pytest.MonkeyPa
         return real_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", fake_import)
-    with pytest.raises(RuntimeError, match="WeasyPrint is required"):
+    with pytest.raises(RuntimeError, match="WeasyPrint"):
         generate_base_document("wp_req_0001", "inv_zatca_ar_en", seed=42, require_weasyprint=True)
 
 

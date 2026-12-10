@@ -180,29 +180,27 @@ def _to_eastern(text: str) -> str:
 
 
 def _try_weasyprint_render(html_str: str, *, require_weasyprint: bool = False) -> Image.Image | None:
-    """Render HTML via WeasyPrint (Pango + HarfBuzz). Raises RuntimeError if required and unavailable."""
+    """Render HTML via WeasyPrint (Pango + HarfBuzz) + PyMuPDF. Raises RuntimeError if required."""
     try:
+        import fitz  # type: ignore[import-not-found]
         import weasyprint  # type: ignore[import-not-found]
     except ImportError as exc:
         if require_weasyprint:
             raise RuntimeError(
-                "WeasyPrint is required (require_weasyprint=True) but could not be imported."
+                f"WeasyPrint + PyMuPDF are required (require_weasyprint=True): {exc}"
             ) from exc
         return None
     try:
-        doc = weasyprint.HTML(string=html_str).render()
-        if hasattr(doc, "write_png"):
-            import io
-
-            png_bytes = doc.write_png()
-            return Image.open(io.BytesIO(png_bytes)).convert("RGB").resize(_IMAGE_SIZE)
-    except (OSError, RuntimeError, AttributeError) as exc:
+        pdf_bytes = weasyprint.HTML(string=html_str).write_pdf()
+        pdf_doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        pix = pdf_doc[0].get_pixmap(dpi=150)
+        return Image.frombytes("RGB", [pix.width, pix.height], pix.samples).resize(
+            _IMAGE_SIZE, Image.Resampling.LANCZOS
+        )
+    except (OSError, RuntimeError, AttributeError, ValueError) as exc:
         if require_weasyprint:
             raise RuntimeError(f"WeasyPrint failed to render RTL Arabic HTML: {exc}") from exc
         return None
-    if require_weasyprint:
-        raise RuntimeError("WeasyPrint rendered document has no write_png() method.")
-    return None
 
 
 def _esc(val: Any) -> str:
