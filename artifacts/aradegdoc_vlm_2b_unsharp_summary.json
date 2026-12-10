@@ -1,0 +1,74 @@
+{
+  "run_name": "aradegdoc_vlm_2b_unsharp",
+  "model_id": "tahadhiab/aradegdoc-vlm",
+  "split": "test_paired_L2_L3",
+  "preprocessing": "UnsharpMask(radius=2, percent=150, threshold=3)",
+  "num_samples": 182,
+  "metrics": {
+    "precision": 0.697274031563845,
+    "recall": 0.7126099706744868,
+    "kv_f1": 0.7048585931834662,
+    "over_extraction_rate_absent": 0.062,
+    "over_extraction_rate_illegible": 0.0,
+    "over_extraction_rate_overall": 0.048589341692789965,
+    "false_abstention_rate": 0.0007331378299120235,
+    "numeral_script_error_rate": 0.0,
+    "json_parse_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "mean_length_ratio": 1.0028167554096972,
+    "truncation_rate": 0.0,
+    "repetition_rate": 0.0
+  },
+  "per_level": {
+    "L2": {
+      "kv_f1": 0.6910785619174434,
+      "over_extraction_rate_overall": 0.0,
+      "over_extraction_rate_absent": 0.0,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.0,
+      "numeral_script_error_rate": 0.0
+    },
+    "L3": {
+      "kv_f1": 0.7213375796178344,
+      "over_extraction_rate_overall": 0.07989690721649484,
+      "over_extraction_rate_absent": 0.124,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.0016313213703099511,
+      "numeral_script_error_rate": 0.0
+    }
+  },
+  "raw_per_level": {
+    "L2": {
+      "kv_f1": 0.6311584553928096,
+      "over_extraction_rate_overall": 0.0,
+      "over_extraction_rate_absent": 0.0,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.0,
+      "numeral_script_error_rate": 0.0
+    },
+    "L3": {
+      "kv_f1": 0.6815286624203821,
+      "over_extraction_rate_overall": 0.07989690721649484,
+      "over_extraction_rate_absent": 0.124,
+      "over_extraction_rate_illegible": 0.0,
+      "false_abstention_rate": 0.0016313213703099511,
+      "numeral_script_error_rate": 0.0
+    }
+  },
+  "bootstrap_ci": {
+    "kv_f1": {
+      "point_estimate": 0.7048585931834662,
+      "ci_low": 0.6781118744799901,
+      "ci_high": 0.7303307735159142,
+      "n_clusters": 91,
+      "n_samples": 182
+    },
+    "over_extraction_rate_overall": {
+      "point_estimate": 0.048589341692789965,
+      "ci_low": 0.03639018569578477,
+      "ci_high": 0.061633803306417045,
+      "n_clusters": 91,
+      "n_samples": 182
+    }
+  }
+}

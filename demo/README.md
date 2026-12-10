@@ -1,8 +1,8 @@
 ---
 title: AraDegDoc-Bench Explorer
 emoji: 📄
-colorFrom: teal
-colorTo: slate
+colorFrom: green
+colorTo: gray
 sdk: static
 pinned: false
 license: mit
