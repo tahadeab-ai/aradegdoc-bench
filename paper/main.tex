@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Structured JSON extraction from Arabic and bilingual (Arabic/English) business documents routinely fails under real-world capture degradations such as camera blur, low-DPI scanning, perspective warp, and physical occlusion. Existing Vision-Language Models (VLMs) exhibit severe \emph{compliance bias}: when a field is absent or rendered illegible, they hallucinate plausible values rather than abstaining with \texttt{null}, and frequently corrupt Eastern Arabic-Indic (\texttt{U+0660--U+0669}) versus Western (\texttt{0--9}) numeral scripts. We introduce \textbf{AraDegDoc-Bench v2.0.0}, a paired degradation benchmark (\texttt{L0}--\texttt{L3}) rendered with Pango+HarfBuzz Arabic RTL shaping and a fine-tuned 2B VLM (\texttt{tahadhiab/aradegdoc-vlm}) built around 3-state field ground truth (\texttt{present | absent | illegible}), strict nullable Pydantic v2 schemas, Union-Find zero-leakage splitting, and a frozen evaluation engine (\texttt{v0.1.0-eval-freeze}) with ExtractBench-compatible symmetric null scoring and \texttt{base\_doc\_id} Cluster Bootstrap 95\% confidence intervals. Trained on 1,748 mixed synthetic+real samples (`train`=1,468 + `train\_real\_mix`=280), \texttt{AraDegDoc-VLM-2B} improves \texttt{test\_paired} ($n=364$) KV-F1 over zero-shot \texttt{Qwen3.5-2B} from $0.4304$ to \textbf{0.8871} ($+0.4567$), cuts overall over-extraction by $30.9\times$ ($0.4359 \rightarrow 0.0141$), achieves $0.0129$ false abstention, and eliminates numeral script errors ($0.2142 \rightarrow 0.0000$). On out-of-distribution \texttt{test\_real} ($n=150$), \texttt{AraDegDoc-VLM-2B} reaches \textbf{0.9688 KV-F1} with $0.0000$ over-extraction on 100 \texttt{LedgerLens} invoices, and improves zero-shot extraction on 50 real \texttt{CORU} smartphone receipts from $0.1983$ to $0.2430$ KV-F1.
+Structured JSON extraction from Arabic and bilingual (Arabic/English) business documents routinely fails under real-world capture degradations such as camera blur, low-DPI scanning, perspective warp, and physical occlusion. Existing Vision-Language Models (VLMs) exhibit severe \emph{compliance bias}: when a field is absent or rendered illegible, they hallucinate plausible values rather than abstaining with \texttt{null}, and frequently corrupt Eastern Arabic-Indic (\texttt{U+0660--U+0669}) versus Western (\texttt{0--9}) numeral scripts. We introduce \textbf{AraDegDoc-Bench v2.0.0}, a paired degradation benchmark (\texttt{L0}--\texttt{L3}) rendered with Pango+HarfBuzz Arabic RTL shaping and a fine-tuned 2B VLM (\texttt{tahadhiab/aradegdoc-vlm}) built around 3-state field ground truth (\texttt{present | absent | illegible}), strict nullable Pydantic v2 schemas, Union-Find zero-leakage splitting, and a frozen evaluation engine (\texttt{v0.1.0-eval-freeze}) with ExtractBench-compatible symmetric null scoring and \texttt{base\_doc\_id} Cluster Bootstrap 95\% confidence intervals. Trained on 1,748 mixed synthetic+real samples (\texttt{train}=1,468 + \texttt{train\_real\_mix}=280), \texttt{AraDegDoc-VLM-2B} improves \texttt{test\_paired} ($n=364$) KV-F1 over zero-shot \texttt{Qwen3.5-2B} from $0.4304$ to \textbf{0.8871} ($+0.4567$), cuts overall over-extraction by $30.9\times$ ($0.4359 \rightarrow 0.0141$), achieves $0.0129$ false abstention, and eliminates numeral script errors ($0.2142 \rightarrow 0.0000$). On out-of-distribution \texttt{test\_real} ($n=150$), \texttt{AraDegDoc-VLM-2B} reaches \textbf{0.9688 KV-F1} with $0.0000$ over-extraction on 100 \texttt{LedgerLens} invoices, and improves zero-shot extraction on 50 real \texttt{CORU} smartphone receipts from $0.1983$ to $0.2430$ KV-F1.
 \end{abstract}
 
 \section{Introduction}
@@ -80,9 +80,9 @@ To prevent memorization of templates or vendor headers, \texttt{assign\_disjoint
 \toprule
 \textbf{Split} & \textbf{Samples} & \textbf{Clusters} & \textbf{Composition} \\
 \midrule
-\texttt{train} & 1,468 & 367 & Paired \texttt{L0}--\texttt{L3} synthetic (MIT) \\
-\texttt{val} & 368 & 92 & Paired \texttt{L0}--\texttt{L3} synthetic (MIT) \\
-\texttt{test\_paired} & 364 & 91 & Paired \texttt{L0}--\texttt{L3} synthetic (MIT) \\
+\texttt{train} & 1,468 & 367 & Paired \texttt{L0}--\texttt{L3} synthetic (Apache-2.0) \\
+\texttt{val} & 368 & 92 & Paired \texttt{L0}--\texttt{L3} synthetic (Apache-2.0) \\
+\texttt{test\_paired} & 364 & 91 & Paired \texttt{L0}--\texttt{L3} synthetic (Apache-2.0) \\
 \texttt{train\_real\_mix} & 280 & 280 & Disjoint \texttt{LedgerLens} (\texttt{L0}, \texttt{L2}) \\
 \texttt{test\_real} & 150 & 150 & 100 \texttt{LedgerLens} + 50 \texttt{CORU} \\
 \bottomrule
@@ -214,7 +214,7 @@ On \texttt{LedgerLens}, mixed synthetic+real LoRA lifts \texttt{AraDegDoc-VLM-2B
 
 \textbf{Ethics \& Privacy:} All synthetic documents use generated non-PII entities (\texttt{consent\_redacted=True}). No personally identifiable information or private tokens are stored in code, datasets, or model weights.
 
-\textbf{Reproducibility:} All code, frozen evaluation scripts, configs, and Kaggle \texttt{T4 x2} notebooks are released under the MIT license at \url{https://github.com/tahadeab-ai/aradegdoc-bench}.
+\textbf{Reproducibility:} All code, frozen evaluation scripts, configs, and Kaggle \texttt{T4 x2} notebooks are released under the Apache-2.0 license at \url{https://github.com/tahadeab-ai/aradegdoc-bench}.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

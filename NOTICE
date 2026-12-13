@@ -1,0 +1,12 @@
+AraDegDoc-Bench
+Copyright 2026 Taha Mohammed Mohammed Saleh Dhiab (tahadeab60@gmail.com)
+
+This product includes software and synthetic benchmark artifacts developed by
+Taha Mohammed Mohammed Saleh Dhiab, licensed under the Apache License, Version 2.0.
+
+Third-Party Dataset Attributions:
+- LedgerLens Synthetic Bilingual ZATCA Invoices (Fawaz0ibra/ledgerlens-synthetic-invoices):
+  Licensed under the Apache License, Version 2.0.
+- CORU / ReceiptSense (abdoelsayed/CORU):
+  The 50 real smartphone receipt subset in `test_real` (`source_split="coru"`)
+  retains its upstream MIT License.

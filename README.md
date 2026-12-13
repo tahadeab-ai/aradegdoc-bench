@@ -1,9 +1,9 @@
 # AraDegDoc-Bench
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![CI verify](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml)
 [![Build Technical Report PDF](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml/badge.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml)
-[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-orange.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v2.0.0)
+[![Release v2.0.1](https://img.shields.io/badge/Release-v2.0.1-orange.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v2.0.1)
 [![Frozen Eval](https://img.shields.io/badge/Eval%20Engine-v0.1.0--eval--freeze-brightgreen.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v0.1.0-eval-freeze)
 [![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-aradegdoc--bench-yellow.svg)](https://huggingface.co/datasets/tahadhiab/aradegdoc-bench)
 [![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-aradegdoc--vlm-yellow.svg)](https://huggingface.co/tahadhiab/aradegdoc-vlm)
@@ -28,7 +28,7 @@
 | Component | Link | Visibility |
 | --- | --- | --- |
 | Code & Frozen Eval | https://github.com/tahadeab-ai/aradegdoc-bench | Public |
-| Technical Report PDF | https://github.com/tahadeab-ai/aradegdoc-bench/releases/download/v2.0.0/aradegdoc_technical_report.pdf | Public (`v2.0.0`) |
+| Technical Report PDF | https://github.com/tahadeab-ai/aradegdoc-bench/releases/download/v2.0.1/aradegdoc_technical_report.pdf | Public (`v2.0.1`) |
 | Benchmark Dataset | https://huggingface.co/datasets/tahadhiab/aradegdoc-bench | Public |
 | Fine-Tuned Model (`2B`) | https://huggingface.co/tahadhiab/aradegdoc-vlm | Public |
 | Live Interactive Demo | https://huggingface.co/spaces/tahadhiab/aradegdoc-demo | Public |
@@ -139,4 +139,4 @@ python -m aradegdoc.eval smoke-local/samples.jsonl smoke-local/predictions.jsonl
 
 ## License
 
-Code and documentation are released under the [MIT License](LICENSE). Verify external dataset (`LedgerLens`) and base model (`Qwen3.5-2B`) license terms separately before commercial redistribution.
+Code, documentation, and synthetic benchmark assets are released under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)). In `test_real`, the `LedgerLens` subset is Apache-2.0 and the `CORU` smartphone receipt subset remains MIT. Verify external base model (`Qwen3.5-2B`) license terms separately before commercial redistribution.
