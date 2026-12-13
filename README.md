@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![CI verify](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml)
 [![Build Technical Report PDF](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml/badge.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml)
-[![Release v1.1.0](https://img.shields.io/badge/Release-v1.1.0-orange.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v1.1.0)
+[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-orange.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v2.0.0)
 [![Frozen Eval](https://img.shields.io/badge/Eval%20Engine-v0.1.0--eval--freeze-brightgreen.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v0.1.0-eval-freeze)
 [![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-aradegdoc--bench-yellow.svg)](https://huggingface.co/datasets/tahadhiab/aradegdoc-bench)
 [![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-aradegdoc--vlm-yellow.svg)](https://huggingface.co/tahadhiab/aradegdoc-vlm)
@@ -11,13 +11,12 @@
 
 **AraDegDoc-Bench** is an abstention-calibrated paired degradation benchmark (`L0`–`L3`) and fine-tuned 2B Vision-Language Model (`tahadhiab/aradegdoc-vlm`) for Arabic and bilingual (Arabic/English) structured JSON document extraction. It isolates visual degradation effects from layout complexity, enforces strict Pydantic v2 nullability with 3-state field ground truth (`present | absent | illegible`), preserves Eastern Arabic-Indic (`٠-٩`) vs. Western (`0-9`) numeral scripts, and evaluates all models under a frozen scoring engine (`v0.1.0-eval-freeze`) with `base_doc_id` Cluster Bootstrap 95% confidence intervals.
 
-## Executive Summary
+## Executive Summary (v2.0.0)
 
-- **+0.2447 KV-F1 over base `Qwen3.5-2B`** on `test_paired` (`0.3922 -> 0.6369`, 95% CI `[0.6106, 0.6638]`), and `+0.0939` over `numind/NuExtract3` (`0.5430`) at less than half the VRAM (`4.997 GB` vs `10.866 GB`).
-- **11.3x lower over-extraction** on null fields (`0.3084 -> 0.0272` overall; `0.0000` on `illegible` occluded fields) with `0.0003` false abstention and `1.0000` JSON parse & schema validity.
-- **Zero numeral script errors** (`0.1399 -> 0.0000`), preserving verbatim `٠-٩` vs `0-9` digits.
-- **Inference-time Unsharp-Mask boost**: `UnsharpMask(radius=2, percent=150, threshold=3)` lifts `L2+L3` KV-F1 to `0.7049` (`L2`: `0.6312 -> 0.6911`, `L3`: `0.6815 -> 0.7213`).
-- **Honest OOD Evaluation (`test_real`)**: Evaluated on 100 real-world `LedgerLens` receipts, `NuExtract3` leads at `0.6722` KV-F1 while `AraDegDoc-VLM-2B` drops to `0.2778` due to synthetic-to-real layout shift—documenting the exact gap for mixed real-synthetic training.
+- **+0.4567 KV-F1 over base `Qwen3.5-2B`** on `test_paired` (`0.4304 -> 0.8871`, 95% CI `[0.8726, 0.9028]`), and `+0.3327` over `numind/NuExtract3` (`0.5544`) at less than half the VRAM (`5.006 GB` vs `10.888 GB`).
+- **30.9x lower over-extraction** on null fields (`0.4359 -> 0.0141` overall; `0.0000` on `L0`–`L2`) with `0.0129` false abstention and `1.0000` JSON parse & schema validity.
+- **Zero numeral script errors** (`0.2142 -> 0.0000`), preserving verbatim `٠-٩` vs `0-9` digits.
+- **Strong Real-Domain Transfer (`test_real`, `n=150`)**: Reaches **0.9688 KV-F1** (`0.0000` over-extraction, `0.0000` false abstention) on 100 `LedgerLens` invoices, and improves zero-shot OOD extraction on 50 real `CORU` smartphone receipts (`0.1983 -> 0.2430` KV-F1, ahead of `NuExtract3` at `0.2141`).
 
 <p align="center">
   <img src="paper/figures/degradation_curves.png" alt="Paired L0-L3 Degradation Curves" width="48%" />
@@ -29,7 +28,7 @@
 | Component | Link | Visibility |
 | --- | --- | --- |
 | Code & Frozen Eval | https://github.com/tahadeab-ai/aradegdoc-bench | Public |
-| Technical Report PDF | https://github.com/tahadeab-ai/aradegdoc-bench/releases/download/v1.1.0/aradegdoc_technical_report.pdf | Public (`v1.1.0`) |
+| Technical Report PDF | https://github.com/tahadeab-ai/aradegdoc-bench/releases/download/v2.0.0/aradegdoc_technical_report.pdf | Public (`v2.0.0`) |
 | Benchmark Dataset | https://huggingface.co/datasets/tahadhiab/aradegdoc-bench | Public |
 | Fine-Tuned Model (`2B`) | https://huggingface.co/tahadhiab/aradegdoc-vlm | Public |
 | Live Interactive Demo | https://huggingface.co/spaces/tahadhiab/aradegdoc-demo | Public |
@@ -40,25 +39,25 @@
 <!-- BENCHMARK_TABLE_START -->
 | Run | Split | KV-F1 | Over-Ext (Overall) | False Abstention | Numeral Script Err |
 | --- | --- | --- | --- | --- | --- |
-| tahadhiab/aradegdoc-vlm | test_paired | 0.6369 | 0.0272 | 0.0003 | 0.0000 |
-| tahadhiab/aradegdoc-vlm | test_paired_L2_L3 | 0.7049 | 0.0486 | 0.0007 | 0.0000 |
-| numind/NuExtract3 | test_paired | 0.5430 | 0.2680 | 0.2352 | 0.0000 |
-| Qwen/Qwen3.5-2B | test_paired | 0.3922 | 0.3084 | 0.2080 | 0.1399 |
-| Qwen/Qwen3-VL-4B-Instruct | test_paired | 0.3842 | 0.2390 | 0.1933 | 0.0252 |
-| pytesseract-ara+eng | test_paired | 0.2210 | 0.0009 | 0.5572 | 0.0000 |
+| tahadhiab/aradegdoc-vlm | test_paired | 0.8871 | 0.0141 | 0.0129 | 0.0000 |
+| tahadhiab/aradegdoc-vlm | test_paired_L2_L3 | 0.8175 | 0.0188 | 0.0323 | 0.0000 |
+| numind/NuExtract3 | test_paired | 0.5544 | 0.4051 | 0.0450 | 0.0678 |
+| Qwen/Qwen3.5-2B | test_paired | 0.4304 | 0.4359 | 0.1382 | 0.2142 |
+| Qwen/Qwen3-VL-4B-Instruct | test_paired | 0.2835 | 0.2513 | 0.1773 | 0.2037 |
+| pytesseract-ara+eng | test_paired | 0.3003 | 0.0000 | 0.7264 | 0.0000 |
 | Qwen/Qwen3.5-2B | smoke_20 | 0.5879 | 0.3333 | 0.1029 | 0.0000 |
 | Qwen/Qwen3-VL-4B-Instruct | smoke_20 | 0.6126 | 0.0889 | 0.1200 | 0.1111 |
 <!-- BENCHMARK_TABLE_END -->
 
-### Out-of-Distribution (`test_real` — 100 `LedgerLens` Receipts)
+### Real-World & OOD (`test_real` — 100 `LedgerLens` + 50 `CORU` Receipts)
 
-| Model | KV-F1 [95% CI] | Over-Ext (Overall) | False Abstention | Numeral Script Err | Schema Valid |
-| --- | --- | --- | --- | --- | --- |
-| `numind/NuExtract3` | **0.6722** [0.6622, 0.6811] | 0.6667 | **0.0000** | **0.0000** | **1.0000** |
-| `Qwen/Qwen3.5-2B` | 0.5657 [0.5471, 0.5831] | 0.6333 | 0.0500 | 0.0842 | 0.9500 |
-| `Qwen/Qwen3-VL-4B-Instruct` | 0.5521 [0.5334, 0.5698] | 0.6467 | 0.1550 | 0.0103 | 0.9700 |
-| `pytesseract-ara+eng` | 0.3307 [0.3187, 0.3416] | **0.1333** | 0.6288 | **0.0000** | **1.0000** |
-| `tahadhiab/aradegdoc-vlm` | 0.2778 [0.2518, 0.3060] | 0.9500 | 0.1963 | 0.0211 | 0.9500 |
+| Model | LedgerLens KV-F1 (n=100) | LedgerLens OE | CORU KV-F1 (n=50) | CORU OE |
+| --- | --- | --- | --- | --- |
+| `tahadhiab/aradegdoc-vlm` (`v2.0.0`) | **0.9688** [0.9500, 0.9838] | **0.0000** | 0.2430 [0.2014, 0.2850] | 0.4753 |
+| `numind/NuExtract3` | 0.6756 [0.6667, 0.6844] | 0.6667 | 0.2141 [0.1860, 0.2411] | 0.6965 |
+| `Qwen/Qwen3.5-2B` | 0.5760 [0.5563, 0.5931] | 0.6333 | 0.1983 [0.1636, 0.2311] | 0.5929 |
+| `Qwen/Qwen3-VL-4B-Instruct` | 0.5595 [0.5422, 0.5760] | 0.6533 | **0.2467** [0.2120, 0.2812] | 0.5576 |
+| `pytesseract-ara+eng` | 0.3298 [0.3178, 0.3409] | 0.1433 | 0.0833 [0.0301, 0.1376] | **0.0729** |
 
 ## Documentation
 

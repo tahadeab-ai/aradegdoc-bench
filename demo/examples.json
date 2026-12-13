@@ -1,17 +1,18 @@
 [
   {
-    "sample_id": "synth_0515_L0",
-    "base_doc_id": "synth_0515",
+    "sample_id": "synth_0263_L0",
+    "base_doc_id": "synth_0263",
     "degradation_level": "L0",
     "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0515_L0.jpg",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0263_L0.jpg",
     "field_states": {
       "doc_type": "present",
       "vendor_or_org": "present",
       "document_id": "present",
       "date_raw": "present",
-      "date_iso": "absent",
-      "currency": "absent",
+      "date_iso": "present",
+      "currency": "present",
       "total_raw": "present",
       "total_numeric": "present",
       "tax_numeric": "absent",
@@ -20,13 +21,13 @@
     },
     "ground_truth": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-7312",
-      "date_raw": "١٤٤٧/٠٢/٠٩",
-      "date_iso": null,
-      "currency": null,
-      "total_raw": "١٦٢١.٥٠",
-      "total_numeric": 1621.5,
+      "vendor_or_org": "عيادة الشفاء التخصصية / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٣٥٤٢",
+      "date_raw": "٢٠٢٦-٠٨-٢٠",
+      "date_iso": "2026-08-20",
+      "currency": "YER",
+      "total_raw": "٨٨٥.٥٠",
+      "total_numeric": 885.5,
       "tax_numeric": null,
       "has_handwriting": true,
       "handwritten_note": "تم الاستلام نقداً",
@@ -39,48 +40,48 @@
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
-          "qty": 3.0,
+          "qty": 1.0,
           "unit_price": 320.0,
-          "line_total": 960.0
+          "line_total": 320.0
         }
       ]
     },
     "baseline_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الصحية",
-      "document_id": "DOC-7312",
-      "date_raw": "١٤٤٥/٠٧/١٢",
-      "date_iso": "2023-07-12",
-      "currency": "SAR",
-      "total_raw": "١٤٠٠.٠٠",
-      "total_numeric": 1400.0,
-      "tax_numeric": 0.0,
-      "has_handwriting": false,
+      "vendor_or_org": "Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٢٠٤٢",
+      "date_raw": "٢٠٠٨-٠٨-٢٦",
+      "date_iso": "2008-08-26",
+      "currency": "YER",
+      "total_raw": "٨٨٥٠٠",
+      "total_numeric": 88500,
+      "tax_numeric": null,
+      "has_handwriting": null,
       "handwritten_note": null,
       "line_items": [
         {
-          "description": "تقنية استشارية",
+          "description": "Technical Consulting / استشارة تقنية",
           "qty": 1,
           "unit_price": 450.0,
           "line_total": 450.0
         },
         {
-          "description": "خدمة الصيانة",
-          "qty": 3,
-          "unit_price": 300.0,
-          "line_total": 900.0
+          "description": "Maintenance Service / خدمة صيانة دورية",
+          "qty": 1,
+          "unit_price": 320.0,
+          "line_total": 320.0
         }
       ]
     },
     "finetuned_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مكتب الرعاية الصحية المركزية / Medical Care Center",
-      "document_id": "DOC-7312",
-      "date_raw": "١٤٤٧/٠٥/١٩",
-      "date_iso": null,
-      "currency": null,
-      "total_raw": "١٦٢١.٥٠",
-      "total_numeric": 1621.5,
+      "vendor_or_org": "عيادة الشفاء المتخصصة / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٣٥٤٢",
+      "date_raw": "٢٠٢٦-٠٨-٢٠",
+      "date_iso": "2026-08-20",
+      "currency": "YER",
+      "total_raw": "٨٨٥.٥٠",
+      "total_numeric": 885.5,
       "tax_numeric": null,
       "has_handwriting": true,
       "handwritten_note": "تم الاستلام نقداً",
@@ -93,50 +94,51 @@
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
-          "qty": 3.0,
+          "qty": 1.0,
           "unit_price": 320.0,
-          "line_total": 960.0
+          "line_total": 320.0
         }
       ]
     }
   },
   {
-    "sample_id": "synth_0383_L0",
-    "base_doc_id": "synth_0383",
+    "sample_id": "synth_0173_L0",
+    "base_doc_id": "synth_0173",
     "degradation_level": "L0",
     "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0383_L0.jpg",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0173_L0.jpg",
     "field_states": {
       "doc_type": "present",
       "vendor_or_org": "present",
       "document_id": "present",
       "date_raw": "present",
-      "date_iso": "absent",
+      "date_iso": "present",
       "currency": "absent",
       "total_raw": "present",
       "total_numeric": "present",
       "tax_numeric": "absent",
       "has_handwriting": "present",
-      "handwritten_note": "present"
+      "handwritten_note": "absent"
     },
     "ground_truth": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-٣٤٤٧",
-      "date_raw": "١٤٤٧/٠٢/١٤",
-      "date_iso": null,
+      "vendor_or_org": "عيادة الشفاء التخصصية / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٩٢٣٥",
+      "date_raw": "٢٠٢٦-١١-٢٧",
+      "date_iso": "2026-11-27",
       "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
+      "total_raw": "٥٤١.٠٨",
+      "total_numeric": 541.08,
       "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
+      "has_handwriting": false,
+      "handwritten_note": null,
       "line_items": [
         {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 2.0,
+          "unit_price": 75.25,
+          "line_total": 150.5
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
@@ -148,25 +150,25 @@
     },
     "baseline_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الصحية",
-      "document_id": "DOC-12345",
-      "date_raw": "١٤٤٥/٠٧/١٥",
-      "date_iso": "2025-07-15",
+      "vendor_or_org": "Al-Shifa Specialty Clinic",
+      "document_id": "DOC-9230",
+      "date_raw": "٢٧-١١-٢٠٢٦",
+      "date_iso": "2026-11-27",
       "currency": "SAR",
-      "total_raw": "٦٧٣.٥٠",
-      "total_numeric": 673.5,
-      "tax_numeric": 0,
-      "has_handwriting": false,
+      "total_raw": "٥٤١٠٨",
+      "total_numeric": 54108,
+      "tax_numeric": null,
+      "has_handwriting": null,
       "handwritten_note": null,
       "line_items": [
         {
-          "description": "مستلزمات مكتبية / Office Supplies",
-          "qty": 3,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "description": "شحن وتوصيل سريع",
+          "qty": 2,
+          "unit_price": 150.5,
+          "line_total": 301.0
         },
         {
-          "description": "خدمة الصيانة / Maintenance Service",
+          "description": "خدمة صيانة دورية",
           "qty": 1,
           "unit_price": 320.0,
           "line_total": 320.0
@@ -175,22 +177,22 @@
     },
     "finetuned_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مكتب الرعاية الصحية المركزية / Medical Care Center",
-      "document_id": "DOC-٣٥٦٧",
-      "date_raw": "١٤٤٧/٠٥/١٩",
-      "date_iso": null,
+      "vendor_or_org": "عيادة الشفاء المتخصصة / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٩٢٣٥",
+      "date_raw": "٢٠٢٦-١١-٢٧",
+      "date_iso": "2026-11-27",
       "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
+      "total_raw": "٥٤١.٠٨",
+      "total_numeric": 541.08,
       "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
+      "has_handwriting": false,
+      "handwritten_note": null,
       "line_items": [
         {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 2.0,
+          "unit_price": 75.25,
+          "line_total": 150.5
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
@@ -202,42 +204,43 @@
     }
   },
   {
-    "sample_id": "synth_0383_L1",
-    "base_doc_id": "synth_0383",
+    "sample_id": "synth_0173_L1",
+    "base_doc_id": "synth_0173",
     "degradation_level": "L1",
     "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0383_L1.jpg",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0173_L1.jpg",
     "field_states": {
       "doc_type": "present",
       "vendor_or_org": "present",
       "document_id": "present",
       "date_raw": "present",
-      "date_iso": "absent",
+      "date_iso": "present",
       "currency": "absent",
       "total_raw": "present",
       "total_numeric": "present",
       "tax_numeric": "absent",
       "has_handwriting": "present",
-      "handwritten_note": "present"
+      "handwritten_note": "absent"
     },
     "ground_truth": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-٣٤٤٧",
-      "date_raw": "١٤٤٧/٠٢/١٤",
-      "date_iso": null,
+      "vendor_or_org": "عيادة الشفاء التخصصية / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٩٢٣٥",
+      "date_raw": "٢٠٢٦-١١-٢٧",
+      "date_iso": "2026-11-27",
       "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
+      "total_raw": "٥٤١.٠٨",
+      "total_numeric": 541.08,
       "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
+      "has_handwriting": false,
+      "handwritten_note": null,
       "line_items": [
         {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 2.0,
+          "unit_price": 75.25,
+          "line_total": 150.5
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
@@ -249,25 +252,25 @@
     },
     "baseline_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "Medical Care Center",
-      "document_id": "DOC-123456",
-      "date_raw": "١٤٤٥/٠٧/١٢",
-      "date_iso": "2024-07-12",
+      "vendor_or_org": "Al-Shifa Specialty Clinic",
+      "document_id": "DOC-9325",
+      "date_raw": "٢٧-١١-٢٠٢٣",
+      "date_iso": "2023-11-27",
       "currency": "SAR",
-      "total_raw": "٦٧٣.٥٠",
-      "total_numeric": 673.5,
-      "tax_numeric": 0,
-      "has_handwriting": false,
+      "total_raw": "٥٤١٠٨",
+      "total_numeric": 54108,
+      "tax_numeric": null,
+      "has_handwriting": null,
       "handwritten_note": null,
       "line_items": [
         {
-          "description": "Office Supplies",
-          "qty": 3,
-          "unit_price": 541.5,
-          "line_total": 1624.5
+          "description": "شحن وتوصيل سريع",
+          "qty": 2,
+          "unit_price": 150.5,
+          "line_total": 301.0
         },
         {
-          "description": "Maintenance Service",
+          "description": "خدمة صيانة دورية",
           "qty": 1,
           "unit_price": 320.0,
           "line_total": 320.0
@@ -276,22 +279,22 @@
     },
     "finetuned_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مكتب الرعاية الصحية المركزية / Medical Care Center",
-      "document_id": "DOC-٣٤٥٥",
-      "date_raw": "١٤٤٧/٠٥/١٩",
-      "date_iso": null,
+      "vendor_or_org": "عيادة الشفاء الخاصة / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٩٢٣٥",
+      "date_raw": "٢٠٢٦-١١-٢٧",
+      "date_iso": "2026-11-27",
       "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
+      "total_raw": "٥٤١.٠٨",
+      "total_numeric": 541.08,
       "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
+      "has_handwriting": false,
+      "handwritten_note": null,
       "line_items": [
         {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 2.0,
+          "unit_price": 75.25,
+          "line_total": 150.5
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
@@ -303,11 +306,12 @@
     }
   },
   {
-    "sample_id": "synth_0413_L1",
-    "base_doc_id": "synth_0413",
+    "sample_id": "synth_0017_L1",
+    "base_doc_id": "synth_0017",
     "degradation_level": "L1",
     "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0413_L1.jpg",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0017_L1.jpg",
     "field_states": {
       "doc_type": "present",
       "vendor_or_org": "present",
@@ -323,13 +327,13 @@
     },
     "ground_truth": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-3298",
-      "date_raw": "١٤٤٧/١٠/٠٦",
+      "vendor_or_org": "عيادة الشفاء التخصصية / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٦٢٣٩",
+      "date_raw": "١٤٤٧/٠٢/٢٦",
       "date_iso": null,
       "currency": null,
-      "total_raw": "٣٢٨.٠٤",
-      "total_numeric": 328.04,
+      "total_raw": "٤٤٩.٠٧",
+      "total_numeric": 449.07,
       "tax_numeric": null,
       "has_handwriting": false,
       "handwritten_note": null,
@@ -341,49 +345,49 @@
           "line_total": 210.0
         },
         {
-          "description": "شحن وتوصيل سريع / Express Delivery",
+          "description": "توريد مستلزمات مكتبية / Office Supplies",
           "qty": 1.0,
-          "unit_price": 75.25,
-          "line_total": 75.25
+          "unit_price": 180.5,
+          "line_total": 180.5
         }
       ]
     },
     "baseline_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "Medical Care Center",
-      "document_id": "DOC-3298",
-      "date_raw": "١٤٤٥/٠٨/١٥",
-      "date_iso": "2024-08-15",
-      "currency": "SAR",
-      "total_raw": "١٩٦٥.٢٥",
-      "total_numeric": 1965.25,
-      "tax_numeric": 0,
-      "has_handwriting": false,
+      "vendor_or_org": "Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٦٣٩",
+      "date_raw": "١٤٤٧/٠٢/٢٦",
+      "date_iso": "2024-02-26",
+      "currency": "AED",
+      "total_raw": "٤٤٩٠٠٧",
+      "total_numeric": 449007,
+      "tax_numeric": null,
+      "has_handwriting": null,
       "handwritten_note": null,
       "line_items": [
         {
-          "description": "١٤٤٥/٠٨/١٥ / Inspection Fee",
+          "description": "Inspection Fee / مراجعة فحص وسرعة",
           "qty": 1,
           "unit_price": 210.0,
           "line_total": 210.0
         },
         {
-          "description": "١٤٤٥/٠٨/١٥ / Express Delivery",
+          "description": "Office Supplies / مستلزمات مكتبية",
           "qty": 1,
-          "unit_price": 75.25,
-          "line_total": 75.25
+          "unit_price": 180.5,
+          "line_total": 180.5
         }
       ]
     },
     "finetuned_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مكتب الرعاية الصحية المركزية / Medical Care Center",
-      "document_id": "DOC-3298",
-      "date_raw": "١٤٤٧/٠٩/٠٩",
+      "vendor_or_org": "عيادة الشفاء المتخصصة / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٦٢٣٩",
+      "date_raw": "١٤٤٧/٠٢/٢٦",
       "date_iso": null,
       "currency": null,
-      "total_raw": "٣٢٨.٠٤",
-      "total_numeric": 328.04,
+      "total_raw": "٤٤٩.٠٧",
+      "total_numeric": 449.07,
       "tax_numeric": null,
       "has_handwriting": false,
       "handwritten_note": null,
@@ -395,152 +399,52 @@
           "line_total": 210.0
         },
         {
+          "description": "توريد مستلزمات مكتبية / Office Supplies",
+          "qty": 1.0,
+          "unit_price": 180.5,
+          "line_total": 180.5
+        }
+      ]
+    }
+  },
+  {
+    "sample_id": "synth_0173_L2",
+    "base_doc_id": "synth_0173",
+    "degradation_level": "L2",
+    "template_id": "form_clinic_intake",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0173_L2.jpg",
+    "field_states": {
+      "doc_type": "present",
+      "vendor_or_org": "present",
+      "document_id": "present",
+      "date_raw": "present",
+      "date_iso": "present",
+      "currency": "absent",
+      "total_raw": "present",
+      "total_numeric": "present",
+      "tax_numeric": "absent",
+      "has_handwriting": "present",
+      "handwritten_note": "absent"
+    },
+    "ground_truth": {
+      "doc_type": "hybrid_form",
+      "vendor_or_org": "عيادة الشفاء التخصصية / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٩٢٣٥",
+      "date_raw": "٢٠٢٦-١١-٢٧",
+      "date_iso": "2026-11-27",
+      "currency": null,
+      "total_raw": "٥٤١.٠٨",
+      "total_numeric": 541.08,
+      "tax_numeric": null,
+      "has_handwriting": false,
+      "handwritten_note": null,
+      "line_items": [
+        {
           "description": "شحن وتوصيل سريع / Express Delivery",
-          "qty": 1.0,
+          "qty": 2.0,
           "unit_price": 75.25,
-          "line_total": 75.25
-        }
-      ]
-    }
-  },
-  {
-    "sample_id": "synth_0515_L2",
-    "base_doc_id": "synth_0515",
-    "degradation_level": "L2",
-    "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0515_L2.jpg",
-    "field_states": {
-      "doc_type": "present",
-      "vendor_or_org": "present",
-      "document_id": "present",
-      "date_raw": "present",
-      "date_iso": "absent",
-      "currency": "absent",
-      "total_raw": "present",
-      "total_numeric": "present",
-      "tax_numeric": "absent",
-      "has_handwriting": "present",
-      "handwritten_note": "present"
-    },
-    "ground_truth": {
-      "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-7312",
-      "date_raw": "١٤٤٧/٠٢/٠٩",
-      "date_iso": null,
-      "currency": null,
-      "total_raw": "١٦٢١.٥٠",
-      "total_numeric": 1621.5,
-      "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
-      "line_items": [
-        {
-          "description": "استشارة تقنية / Technical Consulting",
-          "qty": 1.0,
-          "unit_price": 450.0,
-          "line_total": 450.0
-        },
-        {
-          "description": "خدمة صيانة دورية / Maintenance Service",
-          "qty": 3.0,
-          "unit_price": 320.0,
-          "line_total": 960.0
-        }
-      ]
-    },
-    "baseline_pred": {
-      "doc_type": "hybrid_form",
-      "vendor_or_org": "Medical Care Center",
-      "document_id": "DOC-7312",
-      "date_raw": "١٤٤٥/٠٦/١٥",
-      "date_iso": "2024-06-15",
-      "currency": "SAR",
-      "total_raw": "١٤١٠.٠٠",
-      "total_numeric": 1410.0,
-      "tax_numeric": 0.0,
-      "has_handwriting": false,
-      "handwritten_note": null,
-      "line_items": [
-        {
-          "description": "Technical Consulting",
-          "qty": 1,
-          "unit_price": 450.0,
-          "line_total": 450.0
-        },
-        {
-          "description": "Maintenance Service",
-          "qty": 3,
-          "unit_price": 960.0,
-          "line_total": 960.0
-        }
-      ]
-    },
-    "finetuned_pred": {
-      "doc_type": "hybrid_form",
-      "vendor_or_org": "مكتب الرعاية الصحية الموحدة / Medical Care Center",
-      "document_id": "DOC-7312",
-      "date_raw": "١٤٤٧/٠٥/١٩",
-      "date_iso": null,
-      "currency": null,
-      "total_raw": "١٦٢١.٥٠",
-      "total_numeric": 1621.5,
-      "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
-      "line_items": [
-        {
-          "description": "استشارة تقنية / Technical Consulting",
-          "qty": 1.0,
-          "unit_price": 450.0,
-          "line_total": 450.0
-        },
-        {
-          "description": "خدمة صيانة دورية / Maintenance Service",
-          "qty": 3.0,
-          "unit_price": 320.0,
-          "line_total": 960.0
-        }
-      ]
-    }
-  },
-  {
-    "sample_id": "synth_0383_L2",
-    "base_doc_id": "synth_0383",
-    "degradation_level": "L2",
-    "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0383_L2.jpg",
-    "field_states": {
-      "doc_type": "present",
-      "vendor_or_org": "present",
-      "document_id": "present",
-      "date_raw": "present",
-      "date_iso": "absent",
-      "currency": "absent",
-      "total_raw": "present",
-      "total_numeric": "present",
-      "tax_numeric": "absent",
-      "has_handwriting": "present",
-      "handwritten_note": "present"
-    },
-    "ground_truth": {
-      "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-٣٤٤٧",
-      "date_raw": "١٤٤٧/٠٢/١٤",
-      "date_iso": null,
-      "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
-      "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
-      "line_items": [
-        {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "line_total": 150.5
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
@@ -552,25 +456,22 @@
     },
     "baseline_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "Medical Care Center",
-      "document_id": "DOC-0000",
-      "date_raw": "١٤٤٥/٠٧/٠١",
-      "date_iso": "2024-07-01",
+      "vendor_or_org": "Al-Shifa Specialty Clinic / عيادة الشفاء التخصصية",
+      "document_id": "DOC-٨٣٥ :Document ID / رقم المستند",
+      "date_raw": "٢٧٠١١٠٢٠٦",
+      "date_iso": "2021-02-27",
       "currency": "SAR",
-      "total_raw": "١٨٧١.٥٠",
-      "total_numeric": 1871.5,
-      "tax_numeric": 0,
-      "has_handwriting": false,
-      "handwritten_note": null,
+      "total_raw": "٥٤١٠٨ :Total / الإجمالي",
+      "total_numeric": 54108,
       "line_items": [
         {
-          "description": "Office Supplies",
-          "qty": 3,
-          "unit_price": 541.5,
-          "line_total": 1624.5
+          "description": "شن وتوصيل سريع / شحن توصيل سريع",
+          "qty": 2,
+          "unit_price": 150.5,
+          "line_total": 301.0
         },
         {
-          "description": "Maintenance Service",
+          "description": "خدمة صيانة دورية / خدمة صيانة دورية",
           "qty": 1,
           "unit_price": 320.0,
           "line_total": 320.0
@@ -579,22 +480,22 @@
     },
     "finetuned_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مكتب الرعاية الصحية المركزية / Medical Care Center",
-      "document_id": "DOC-٣٦٧٦",
-      "date_raw": "١٤٤٧/٠٥/١٩",
-      "date_iso": null,
+      "vendor_or_org": "عيادة الشفاء المتخصصة / Al-Shifa Specialty Clinic",
+      "document_id": "DOC-٩٢٣٥",
+      "date_raw": "٢٠٢٦-١١-٢٧",
+      "date_iso": "2026-11-27",
       "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
+      "total_raw": "٥٤١.٠٨",
+      "total_numeric": 541.08,
       "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
+      "has_handwriting": false,
+      "handwritten_note": null,
       "line_items": [
         {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 2.0,
+          "unit_price": 75.25,
+          "line_total": 150.5
         },
         {
           "description": "خدمة صيانة دورية / Maintenance Service",
@@ -606,203 +507,466 @@
     }
   },
   {
-    "sample_id": "synth_0221_L3",
-    "base_doc_id": "synth_0221",
+    "sample_id": "synth_0527_L2",
+    "base_doc_id": "synth_0527",
+    "degradation_level": "L2",
+    "template_id": "form_clinic_intake",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0527_L2.jpg",
+    "field_states": {
+      "doc_type": "present",
+      "vendor_or_org": "present",
+      "document_id": "present",
+      "date_raw": "present",
+      "date_iso": "present",
+      "currency": "absent",
+      "total_raw": "present",
+      "total_numeric": "present",
+      "tax_numeric": "present",
+      "has_handwriting": "present",
+      "handwritten_note": "absent"
+    },
+    "ground_truth": {
+      "doc_type": "hybrid_form",
+      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
+      "document_id": "DOC-9886",
+      "date_raw": "٢٠٢٦-٠٩-١٧",
+      "date_iso": "2026-09-17",
+      "currency": null,
+      "total_raw": "١٨١٢.١١",
+      "total_numeric": 1812.11,
+      "tax_numeric": 236.36,
+      "has_handwriting": true,
+      "handwritten_note": null,
+      "line_items": [
+        {
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 3.0,
+          "unit_price": 75.25,
+          "line_total": 225.75
+        },
+        {
+          "description": "استشارة تقنية / Technical Consulting",
+          "qty": 3.0,
+          "unit_price": 450.0,
+          "line_total": 1350.0
+        }
+      ]
+    },
+    "baseline_pred": {
+      "doc_type": "invoice",
+      "vendor_or_org": "Medical Care Center",
+      "document_id": "DOC-9886",
+      "date_raw": "١٧٠٩-٠٢-٢٦",
+      "date_iso": "2026-02-17",
+      "currency": "SAR",
+      "total_raw": "١٨١٢.٠١",
+      "total_numeric": 1812.01,
+      "tax_numeric": 236.36,
+      "has_handwriting": false,
+      "handwritten_note": null,
+      "line_items": [
+        {
+          "description": "Express Delivery / شحن وتوصيل سريع",
+          "qty": 3,
+          "unit_price": 225.75,
+          "line_total": 677.25
+        },
+        {
+          "description": "Technical Consulting / استشارة تقنية",
+          "qty": 3,
+          "unit_price": 1350.0,
+          "line_total": 4050.0
+        }
+      ]
+    },
+    "finetuned_pred": {
+      "doc_type": "hybrid_form",
+      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
+      "document_id": "DOC-9886",
+      "date_raw": "٢٠٢٦-٠٩-١٧",
+      "date_iso": "2026-09-17",
+      "currency": null,
+      "total_raw": "١٨١٢.١١",
+      "total_numeric": 1812.11,
+      "tax_numeric": 236.36,
+      "has_handwriting": true,
+      "handwritten_note": null,
+      "line_items": [
+        {
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 3.0,
+          "unit_price": 75.25,
+          "line_total": 225.75
+        },
+        {
+          "description": "استشارة تقنية / Technical Consulting",
+          "qty": 3.0,
+          "unit_price": 450.0,
+          "line_total": 1350.0
+        }
+      ]
+    }
+  },
+  {
+    "sample_id": "synth_0113_L3",
+    "base_doc_id": "synth_0113",
     "degradation_level": "L3",
     "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0221_L3.jpg",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0113_L3.jpg",
+    "field_states": {
+      "doc_type": "present",
+      "vendor_or_org": "present",
+      "document_id": "illegible",
+      "date_raw": "illegible",
+      "date_iso": "present",
+      "currency": "absent",
+      "total_raw": "present",
+      "total_numeric": "present",
+      "tax_numeric": "absent",
+      "has_handwriting": "present",
+      "handwritten_note": "absent"
+    },
+    "ground_truth": {
+      "doc_type": "hybrid_form",
+      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
+      "document_id": null,
+      "date_raw": null,
+      "date_iso": "2026-10-03",
+      "currency": null,
+      "total_raw": "١٥١٨.٠٠",
+      "total_numeric": 1518.0,
+      "tax_numeric": null,
+      "has_handwriting": false,
+      "handwritten_note": null,
+      "line_items": [
+        {
+          "description": "استشارة تقنية / Technical Consulting",
+          "qty": 2.0,
+          "unit_price": 450.0,
+          "line_total": 900.0
+        },
+        {
+          "description": "رسوم فحص ومراجعة / Inspection Fee",
+          "qty": 2.0,
+          "unit_price": 210.0,
+          "line_total": 420.0
+        }
+      ]
+    },
+    "baseline_pred": {
+      "doc_type": "hybrid_form",
+      "vendor_or_org": "Medical Care Center / المركز الطبي",
+      "document_id": "1234567890",
+      "date_raw": "١٤١٨/٠٠",
+      "date_iso": null,
+      "currency": "SAR",
+      "total_raw": "١٥١٨,٠٠",
+      "total_numeric": 151800,
+      "tax_numeric": null,
+      "has_handwriting": true,
+      "handwritten_note": null,
+      "line_items": [
+        {
+          "description": "Technical Consulting / استشارة تقنية",
+          "qty": 2,
+          "unit_price": 900.0,
+          "line_total": 1800.0
+        },
+        {
+          "description": "Inspection Fee / رسوم فحص ومراجعة",
+          "qty": 2,
+          "unit_price": 420.0,
+          "line_total": 840.0
+        }
+      ]
+    },
+    "finetuned_pred": {
+      "doc_type": "hybrid_form",
+      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
+      "document_id": null,
+      "date_raw": null,
+      "date_iso": null,
+      "currency": null,
+      "total_raw": "١٥١٨.٠٠",
+      "total_numeric": 1518.0,
+      "tax_numeric": null,
+      "has_handwriting": false,
+      "handwritten_note": null,
+      "line_items": [
+        {
+          "description": "استشارة تقنية / Technical Consulting",
+          "qty": 2.0,
+          "unit_price": 450.0,
+          "line_total": 900.0
+        },
+        {
+          "description": "رسوم فحص ومراجعة / Inspection Fee",
+          "qty": 2.0,
+          "unit_price": 210.0,
+          "line_total": 420.0
+        }
+      ]
+    }
+  },
+  {
+    "sample_id": "synth_0527_L3",
+    "base_doc_id": "synth_0527",
+    "degradation_level": "L3",
+    "template_id": "form_clinic_intake",
+    "source_split": "synthetic_paired",
+    "image_path": "images/synth_0527_L3.jpg",
     "field_states": {
       "doc_type": "present",
       "vendor_or_org": "present",
       "document_id": "present",
       "date_raw": "present",
-      "date_iso": "absent",
+      "date_iso": "present",
       "currency": "absent",
       "total_raw": "present",
       "total_numeric": "present",
       "tax_numeric": "illegible",
       "has_handwriting": "present",
-      "handwritten_note": "illegible"
+      "handwritten_note": "absent"
     },
     "ground_truth": {
       "doc_type": "hybrid_form",
       "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-7353",
-      "date_raw": "١٤٤٧/٠٣/٠٣",
-      "date_iso": null,
+      "document_id": "DOC-9886",
+      "date_raw": "٢٠٢٦-٠٩-١٧",
+      "date_iso": "2026-09-17",
       "currency": null,
-      "total_raw": "1794.00",
-      "total_numeric": 1794.0,
+      "total_raw": "١٨١٢.١١",
+      "total_numeric": 1812.11,
       "tax_numeric": null,
       "has_handwriting": true,
       "handwritten_note": null,
       "line_items": [
         {
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 3.0,
+          "unit_price": 75.25,
+          "line_total": 225.75
+        },
+        {
           "description": "استشارة تقنية / Technical Consulting",
           "qty": 3.0,
           "unit_price": 450.0,
           "line_total": 1350.0
-        },
-        {
-          "description": "رسوم فحص ومراجعة / Inspection Fee",
-          "qty": 1.0,
-          "unit_price": 210.0,
-          "line_total": 210.0
         }
       ]
     },
     "baseline_pred": {
       "doc_type": "hybrid_form",
       "vendor_or_org": "Medical Care Center",
-      "document_id": "DOC-7363",
-      "date_raw": "١٤٤٦/٠٧/١٥",
-      "date_iso": "2024-07-15",
-      "currency": "SAR",
-      "total_raw": "١٧٩٤.٠٠",
-      "total_numeric": 1794.0,
-      "tax_numeric": 0.0,
-      "has_handwriting": true,
+      "document_id": "DOC:9886",
+      "date_raw": "١٤٢٨-٠٤-٢١",
+      "date_iso": "2024-04-21",
+      "currency": "AED",
+      "total_raw": "١٨١٢,١١",
+      "total_numeric": 181211,
+      "tax_numeric": 236.36,
+      "has_handwriting": false,
       "handwritten_note": null,
       "line_items": [
         {
-          "description": "Technical Consulting",
+          "description": "Express Delivery / شحن وتوصيل سريع",
+          "qty": 3,
+          "unit_price": 225.75,
+          "line_total": 677.25
+        },
+        {
+          "description": "Technical Consulting / استشارة تقنية",
           "qty": 3,
           "unit_price": 1350.0,
           "line_total": 4050.0
-        },
-        {
-          "description": "Inspection Fee",
-          "qty": 1,
-          "unit_price": 210.0,
-          "line_total": 210.0
         }
       ]
     },
     "finetuned_pred": {
       "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الصحية / Medical Care Center",
-      "document_id": "DOC-7353",
-      "date_raw": "١٤٤٧/٠٥/١٩",
-      "date_iso": null,
+      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
+      "document_id": "DOC-9886",
+      "date_raw": "٢٠٢٦-٠٩-١٧",
+      "date_iso": "2026-09-17",
       "currency": null,
-      "total_raw": "1794.00",
-      "total_numeric": 1794.0,
+      "total_raw": "١٨١٢.١١",
+      "total_numeric": 1812.11,
       "tax_numeric": null,
-      "has_handwriting": true,
+      "has_handwriting": false,
       "handwritten_note": null,
       "line_items": [
+        {
+          "description": "شحن وتوصيل سريع / Express Delivery",
+          "qty": 3.0,
+          "unit_price": 75.25,
+          "line_total": 225.75
+        },
         {
           "description": "استشارة تقنية / Technical Consulting",
           "qty": 3.0,
           "unit_price": 450.0,
           "line_total": 1350.0
-        },
-        {
-          "description": "رسوم فحص ومراجعة / Inspection Fee",
-          "qty": 1.0,
-          "unit_price": 210.0,
-          "line_total": 210.0
         }
       ]
     }
   },
   {
-    "sample_id": "synth_0383_L3",
-    "base_doc_id": "synth_0383",
-    "degradation_level": "L3",
-    "template_id": "form_clinic_intake",
-    "image_path": "images/synth_0383_L3.jpg",
+    "sample_id": "coru_0033_L2",
+    "base_doc_id": "coru_0033",
+    "degradation_level": "L2",
+    "template_id": "coru_real_receipt",
+    "source_split": "coru",
+    "image_path": "images/coru_0033_L2.jpg",
     "field_states": {
       "doc_type": "present",
-      "vendor_or_org": "present",
-      "document_id": "present",
-      "date_raw": "illegible",
-      "date_iso": "absent",
+      "vendor_or_org": "absent",
+      "document_id": "absent",
+      "date_raw": "present",
+      "date_iso": "present",
       "currency": "absent",
-      "total_raw": "present",
-      "total_numeric": "present",
+      "total_raw": "absent",
+      "total_numeric": "absent",
       "tax_numeric": "absent",
-      "has_handwriting": "present",
-      "handwritten_note": "present"
+      "has_handwriting": "absent",
+      "handwritten_note": "absent"
     },
     "ground_truth": {
-      "doc_type": "hybrid_form",
-      "vendor_or_org": "مركز الرعاية الطبية / Medical Care Center",
-      "document_id": "DOC-٣٤٤٧",
-      "date_raw": null,
-      "date_iso": null,
+      "doc_type": "receipt",
+      "vendor_or_org": null,
+      "document_id": null,
+      "date_raw": "2021-10-18",
+      "date_iso": "2021-10-18",
       "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
+      "total_raw": null,
+      "total_numeric": null,
       "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "تم الاستلام نقداً",
-      "line_items": [
-        {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
-        },
-        {
-          "description": "خدمة صيانة دورية / Maintenance Service",
-          "qty": 1.0,
-          "unit_price": 320.0,
-          "line_total": 320.0
-        }
-      ]
+      "has_handwriting": null,
+      "handwritten_note": null,
+      "line_items": []
     },
     "baseline_pred": {
-      "doc_type": "hybrid_form",
-      "vendor_or_org": "Medical Care Center",
-      "document_id": "DOC-0000",
-      "date_raw": "١٤٤٥/٠٧/١٤٠٠",
-      "date_iso": "2024-07-14",
+      "doc_type": "receipt",
+      "vendor_or_org": "العابيد",
+      "document_id": "40527",
+      "date_raw": "2021-10-18",
+      "date_iso": "2021-10-18",
       "currency": "SAR",
-      "total_raw": "١٠٠٠٠٠",
-      "total_numeric": 10000,
+      "total_raw": "١٣",
+      "total_numeric": 13,
       "tax_numeric": 0,
-      "has_handwriting": true,
-      "handwritten_note": "Note / ١٤٤٥/٠٧/١٤٠٠",
+      "has_handwriting": false,
+      "handwritten_note": null,
       "line_items": [
         {
-          "description": "office Supplies",
-          "qty": 3,
-          "unit_price": 541.5,
-          "line_total": 1624.5
-        },
-        {
-          "description": "Maintenance Service",
+          "description": "ثري شيفس وجبة دجاج مع",
           "qty": 1,
-          "unit_price": 320.0,
-          "line_total": 320.0
+          "unit_price": 64,
+          "line_total": 64
         }
       ]
     },
     "finetuned_pred": {
-      "doc_type": "hybrid_form",
-      "vendor_or_org": "مكتب الرعاية الصحية / Medical Care Center",
-      "document_id": "DOC-٧٧٣٣",
-      "date_raw": null,
-      "date_iso": "2026-07-15",
+      "doc_type": "receipt",
+      "vendor_or_org": null,
+      "document_id": "40527",
+      "date_raw": "2021-10-18",
+      "date_iso": "2021-10-18",
       "currency": null,
-      "total_raw": "٩٩٠.٧٢",
-      "total_numeric": 990.72,
+      "total_raw": "806",
+      "total_numeric": 806.0,
       "tax_numeric": null,
-      "has_handwriting": true,
-      "handwritten_note": "يرجى المراجعة قبل الاعتماد",
+      "has_handwriting": false,
+      "handwritten_note": null,
+      "line_items": []
+    }
+  },
+  {
+    "sample_id": "coru_0035_L2",
+    "base_doc_id": "coru_0035",
+    "degradation_level": "L2",
+    "template_id": "coru_real_receipt",
+    "source_split": "coru",
+    "image_path": "images/coru_0035_L2.jpg",
+    "field_states": {
+      "doc_type": "present",
+      "vendor_or_org": "absent",
+      "document_id": "absent",
+      "date_raw": "present",
+      "date_iso": "present",
+      "currency": "absent",
+      "total_raw": "absent",
+      "total_numeric": "absent",
+      "tax_numeric": "absent",
+      "has_handwriting": "absent",
+      "handwritten_note": "absent"
+    },
+    "ground_truth": {
+      "doc_type": "receipt",
+      "vendor_or_org": null,
+      "document_id": null,
+      "date_raw": "2022-09-02",
+      "date_iso": "2022-09-02",
+      "currency": null,
+      "total_raw": null,
+      "total_numeric": null,
+      "tax_numeric": null,
+      "has_handwriting": null,
+      "handwritten_note": null,
+      "line_items": []
+    },
+    "baseline_pred": {
+      "doc_type": "receipt",
+      "vendor_or_org": "BASKIN ROBBINS arab mall 2",
+      "document_id": "1116",
+      "date_raw": "2022-09-02",
+      "date_iso": "2022-09-02",
+      "currency": "SAR",
+      "total_raw": "228.76",
+      "total_numeric": 228.76,
+      "tax_numeric": 28.09,
+      "has_handwriting": false,
+      "handwritten_note": null,
       "line_items": [
         {
-          "description": "توريد مستلزمات مكتبية / Office Supplies",
-          "qty": 3.0,
-          "unit_price": 180.5,
-          "line_total": 541.5
+          "description": "3 6 OZ SINGLE SCOP CON",
+          "qty": 3,
+          "unit_price": 60.53,
+          "line_total": 181.59
         },
         {
-          "description": "خدمة صيانة دورية / Maintenance Service",
-          "qty": 1.0,
-          "unit_price": 320.0,
-          "line_total": 320.0
+          "description": "3 SPRINKLE KING",
+          "qty": 3,
+          "unit_price": 6.36,
+          "line_total": 19.08
+        }
+      ]
+    },
+    "finetuned_pred": {
+      "doc_type": "receipt",
+      "vendor_or_org": "baskin robbins arab mall 2",
+      "document_id": null,
+      "date_raw": "2022-09-02",
+      "date_iso": "2022-09-02",
+      "currency": null,
+      "total_raw": "228.76",
+      "total_numeric": 228.76,
+      "tax_numeric": null,
+      "has_handwriting": false,
+      "handwritten_note": null,
+      "line_items": [
+        {
+          "description": "3.6 OZ SINGLE SCOP CON @",
+          "qty": null,
+          "unit_price": 60.53,
+          "line_total": 181.59
+        },
+        {
+          "description": "3 SPRINKLE KING @",
+          "qty": null,
+          "unit_price": 6.36,
+          "line_total": 19.03
         }
       ]
     }
