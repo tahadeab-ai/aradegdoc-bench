@@ -30,7 +30,7 @@ Key verified `v2.0.0` results (`n=364` `test_paired`, 95% Cluster Bootstrap CIs)
 - **0.0000 numeral script error** (`0.2142 -> 0.0000`) & **1.0000 schema validity**
 - **0.9688 KV-F1** (`0.0000` over-extraction) on 100 `LedgerLens` invoices, and `0.2430` zero-shot KV-F1 on 50 unseen `CORU` smartphone receipts
 
-Explore everything (MIT licensed):
+Explore everything (Apache-2.0 licensed):
 - GitHub & Technical Report PDF (`v2.0.0`): https://github.com/tahadeab-ai/aradegdoc-bench
 - HF Dataset: https://huggingface.co/datasets/tahadhiab/aradegdoc-bench
 - HF Model: https://huggingface.co/tahadhiab/aradegdoc-vlm
