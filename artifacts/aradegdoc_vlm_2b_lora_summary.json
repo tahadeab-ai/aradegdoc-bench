@@ -1,28 +1,29 @@
 {
+  "version": "2.0.0",
   "run_name": "aradegdoc_vlm_2b_lora",
   "model_id": "tahadhiab/aradegdoc-vlm",
   "split": "test_paired",
   "load_in_4bit": false,
-  "peak_vram_gb": 4.997,
-  "mean_tok_per_sec": 14.73,
+  "peak_vram_gb": 5.006,
+  "mean_tok_per_sec": 14.79,
   "metrics": {
-    "precision": 0.6336325966850829,
-    "recall": 0.6402651779483601,
-    "kv_f1": 0.6369316209649428,
-    "over_extraction_rate_absent": 0.031,
-    "over_extraction_rate_illegible": 0.0,
-    "over_extraction_rate_overall": 0.027240773286467488,
-    "false_abstention_rate": 0.0003489183531053733,
+    "precision": 0.8903339191564148,
+    "recall": 0.8838101884159106,
+    "kv_f1": 0.8870600595342322,
+    "over_extraction_rate_absent": 0.007,
+    "over_extraction_rate_illegible": 0.06521739130434782,
+    "over_extraction_rate_overall": 0.014059753954305799,
+    "false_abstention_rate": 0.012909979064898814,
     "numeral_script_error_rate": 0.0,
     "json_parse_rate": 1.0,
     "schema_valid_rate": 1.0,
-    "mean_length_ratio": 1.0075511763077059,
+    "mean_length_ratio": 0.9998868447462743,
     "truncation_rate": 0.0,
     "repetition_rate": 0.0
   },
   "per_level": {
     "L0": {
-      "kv_f1": 0.6098535286284953,
+      "kv_f1": 0.9427430093209055,
       "over_extraction_rate_overall": 0.0,
       "over_extraction_rate_absent": 0.0,
       "over_extraction_rate_illegible": 0.0,
@@ -30,7 +31,7 @@
       "numeral_script_error_rate": 0.0
     },
     "L1": {
-      "kv_f1": 0.6324900133155792,
+      "kv_f1": 0.9440745672436751,
       "over_extraction_rate_overall": 0.0,
       "over_extraction_rate_absent": 0.0,
       "over_extraction_rate_illegible": 0.0,
@@ -38,7 +39,7 @@
       "numeral_script_error_rate": 0.0
     },
     "L2": {
-      "kv_f1": 0.6311584553928096,
+      "kv_f1": 0.914780292942743,
       "over_extraction_rate_overall": 0.0,
       "over_extraction_rate_absent": 0.0,
       "over_extraction_rate_illegible": 0.0,
@@ -46,93 +47,203 @@
       "numeral_script_error_rate": 0.0
     },
     "L3": {
-      "kv_f1": 0.6815286624203821,
-      "over_extraction_rate_overall": 0.07989690721649484,
-      "over_extraction_rate_absent": 0.124,
-      "over_extraction_rate_illegible": 0.0,
-      "false_abstention_rate": 0.0016313213703099511,
+      "kv_f1": 0.7120331950207469,
+      "over_extraction_rate_overall": 0.041237113402061855,
+      "over_extraction_rate_absent": 0.028,
+      "over_extraction_rate_illegible": 0.06521739130434782,
+      "false_abstention_rate": 0.06035889070146819,
       "numeral_script_error_rate": 0.0
     }
   },
   "bootstrap_ci": {
     "kv_f1": {
-      "point_estimate": 0.6369316209649428,
-      "ci_low": 0.6106382869834901,
-      "ci_high": 0.6638002518677147,
+      "point_estimate": 0.8870600595342322,
+      "ci_low": 0.8725530992803963,
+      "ci_high": 0.9027603107911663,
       "n_clusters": 91,
       "n_samples": 364
     },
     "over_extraction_rate_overall": {
-      "point_estimate": 0.027240773286467488,
-      "ci_low": 0.020425834632254326,
-      "ci_high": 0.03454158740486808,
+      "point_estimate": 0.014059753954305799,
+      "ci_low": 0.007850533239095498,
+      "ci_high": 0.0208356037489102,
       "n_clusters": 91,
       "n_samples": 364
     },
     "false_abstention_rate": {
-      "point_estimate": 0.0003489183531053733,
-      "ci_low": 0.0,
-      "ci_high": 0.0010664960404525262,
+      "point_estimate": 0.012909979064898814,
+      "ci_low": 0.009167036704076788,
+      "ci_high": 0.016955277320727533,
       "n_clusters": 91,
       "n_samples": 364
     }
   },
   "test_real": {
-    "num_samples": 100,
+    "num_samples": 150,
     "metrics": {
-      "precision": 0.25862068965517243,
-      "recall": 0.3,
-      "kv_f1": 0.2777777777777778,
-      "over_extraction_rate_absent": 0.95,
+      "precision": 0.7497733454215775,
+      "recall": 0.894054054054054,
+      "kv_f1": 0.8155818540433925,
+      "over_extraction_rate_absent": 0.2786206896551724,
       "over_extraction_rate_illegible": 0.0,
-      "over_extraction_rate_overall": 0.95,
-      "false_abstention_rate": 0.19625,
-      "numeral_script_error_rate": 0.021052631578947368,
-      "json_parse_rate": 0.95,
-      "schema_valid_rate": 0.95,
-      "mean_length_ratio": 2.429623489099298,
-      "truncation_rate": 0.03,
-      "repetition_rate": 0.01
+      "over_extraction_rate_overall": 0.2786206896551724,
+      "false_abstention_rate": 0.025945945945945945,
+      "numeral_script_error_rate": 0.0058823529411764705,
+      "json_parse_rate": 0.9866666666666667,
+      "schema_valid_rate": 0.9466666666666667,
+      "mean_length_ratio": 1.2894231714091982,
+      "truncation_rate": 0.006666666666666667,
+      "repetition_rate": 0.006666666666666667
     },
     "per_level": {
       "L0": {
-        "kv_f1": 0.2800788954635108,
-        "over_extraction_rate_overall": 0.9,
-        "over_extraction_rate_absent": 0.9,
+        "kv_f1": 0.98,
+        "over_extraction_rate_overall": 0.0,
+        "over_extraction_rate_absent": 0.0,
         "over_extraction_rate_illegible": 0.0,
-        "false_abstention_rate": 0.225,
-        "numeral_script_error_rate": 0.024691358024691357
+        "false_abstention_rate": 0.0,
+        "numeral_script_error_rate": 0.0
       },
       "L2": {
-        "kv_f1": 0.27682227682227684,
-        "over_extraction_rate_overall": 0.9714285714285714,
-        "over_extraction_rate_absent": 0.9714285714285714,
+        "kv_f1": 0.7084690553745928,
+        "over_extraction_rate_overall": 0.35130434782608694,
+        "over_extraction_rate_absent": 0.35130434782608694,
         "over_extraction_rate_illegible": 0.0,
-        "false_abstention_rate": 0.18392857142857144,
-        "numeral_script_error_rate": 0.0196078431372549
+        "false_abstention_rate": 0.045714285714285714,
+        "numeral_script_error_rate": 0.010526315789473684
       }
     },
     "bootstrap_ci": {
       "kv_f1": {
-        "point_estimate": 0.2777777777777778,
-        "ci_low": 0.2517613894222377,
-        "ci_high": 0.3060210113045422,
+        "point_estimate": 0.8155818540433925,
+        "ci_low": 0.7693848293295608,
+        "ci_high": 0.860806558006055,
+        "n_clusters": 150,
+        "n_samples": 150
+      },
+      "over_extraction_rate_overall": {
+        "point_estimate": 0.2786206896551724,
+        "ci_low": 0.22048002507413747,
+        "ci_high": 0.33071022469692846,
+        "n_clusters": 150,
+        "n_samples": 150
+      },
+      "false_abstention_rate": {
+        "point_estimate": 0.025945945945945945,
+        "ci_low": 0.013611727545563957,
+        "ci_high": 0.040883963367236466,
+        "n_clusters": 150,
+        "n_samples": 150
+      }
+    }
+  },
+  "test_real_ledgerlens": {
+    "num_samples": 100,
+    "metrics": {
+      "precision": 0.96875,
+      "recall": 0.96875,
+      "kv_f1": 0.96875,
+      "over_extraction_rate_absent": 0.0,
+      "over_extraction_rate_illegible": 0.0,
+      "over_extraction_rate_overall": 0.0,
+      "false_abstention_rate": 0.0,
+      "numeral_script_error_rate": 0.0,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "mean_length_ratio": 0.999961417145432,
+      "truncation_rate": 0.0,
+      "repetition_rate": 0.0
+    },
+    "per_level": {
+      "L0": {
+        "kv_f1": 0.98,
+        "over_extraction_rate_overall": 0.0,
+        "over_extraction_rate_absent": 0.0,
+        "over_extraction_rate_illegible": 0.0,
+        "false_abstention_rate": 0.0,
+        "numeral_script_error_rate": 0.0
+      },
+      "L2": {
+        "kv_f1": 0.9575,
+        "over_extraction_rate_overall": 0.0,
+        "over_extraction_rate_absent": 0.0,
+        "over_extraction_rate_illegible": 0.0,
+        "false_abstention_rate": 0.0,
+        "numeral_script_error_rate": 0.0
+      }
+    },
+    "bootstrap_ci": {
+      "kv_f1": {
+        "point_estimate": 0.96875,
+        "ci_low": 0.9500000000000001,
+        "ci_high": 0.98375,
         "n_clusters": 100,
         "n_samples": 100
       },
       "over_extraction_rate_overall": {
-        "point_estimate": 0.95,
-        "ci_low": 0.9,
-        "ci_high": 0.99,
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
         "n_clusters": 100,
         "n_samples": 100
       },
       "false_abstention_rate": {
-        "point_estimate": 0.19625,
-        "ci_low": 0.16371875000000002,
-        "ci_high": 0.23753124999999997,
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
         "n_clusters": 100,
         "n_samples": 100
+      }
+    }
+  },
+  "test_real_coru": {
+    "num_samples": 50,
+    "metrics": {
+      "precision": 0.1716171617161716,
+      "recall": 0.416,
+      "kv_f1": 0.24299065420560748,
+      "over_extraction_rate_absent": 0.4752941176470588,
+      "over_extraction_rate_illegible": 0.0,
+      "over_extraction_rate_overall": 0.4752941176470588,
+      "false_abstention_rate": 0.192,
+      "numeral_script_error_rate": 0.05,
+      "json_parse_rate": 0.96,
+      "schema_valid_rate": 0.84,
+      "mean_length_ratio": 1.8683466799367303,
+      "truncation_rate": 0.02,
+      "repetition_rate": 0.02
+    },
+    "per_level": {
+      "L2": {
+        "kv_f1": 0.24299065420560748,
+        "over_extraction_rate_overall": 0.4752941176470588,
+        "over_extraction_rate_absent": 0.4752941176470588,
+        "over_extraction_rate_illegible": 0.0,
+        "false_abstention_rate": 0.192,
+        "numeral_script_error_rate": 0.05
+      }
+    },
+    "bootstrap_ci": {
+      "kv_f1": {
+        "point_estimate": 0.24299065420560748,
+        "ci_low": 0.2013819565934281,
+        "ci_high": 0.2850006038647343,
+        "n_clusters": 50,
+        "n_samples": 50
+      },
+      "over_extraction_rate_overall": {
+        "point_estimate": 0.4752941176470588,
+        "ci_low": 0.4125837871805614,
+        "ci_high": 0.5372136492066942,
+        "n_clusters": 50,
+        "n_samples": 50
+      },
+      "false_abstention_rate": {
+        "point_estimate": 0.192,
+        "ci_low": 0.1,
+        "ci_high": 0.29508196721311475,
+        "n_clusters": 50,
+        "n_samples": 50
       }
     }
   }
