@@ -5,7 +5,7 @@ colorFrom: green
 colorTo: gray
 sdk: static
 pinned: false
-license: mit
+license: apache-2.0
 ---
 
 # AraDegDoc-Bench Interactive Explorer
