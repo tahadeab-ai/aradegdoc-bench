@@ -19,10 +19,11 @@
     "Tajawal": 86
   },
   "currency_gt_distribution": {
-    "null": 300,
+    "OTHER": 175,
     "YER": 52,
     "USD": 53,
     "AED": 48,
+    "null": 125,
     "SAR": 47
   },
   "template_distribution": {

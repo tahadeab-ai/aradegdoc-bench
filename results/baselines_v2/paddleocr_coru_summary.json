@@ -1,17 +1,17 @@
 {
   "metrics": {
-    "false_abstention_rate": 1.0,
+    "false_abstention_rate": 0.56,
     "json_parse_rate": 1.0,
-    "kv_f1": 0.0,
-    "mean_length_ratio": 0.9923067312774353,
+    "kv_f1": 0.5416666666666666,
+    "mean_length_ratio": 1.0369782044937101,
     "numeral_script_error_rate": 0.0,
-    "over_extraction_rate_absent": 0.0,
+    "over_extraction_rate_absent": 0.02823529411764706,
     "over_extraction_rate_illegible": 0.0,
-    "over_extraction_rate_overall": 0.0,
-    "precision": 0.0,
-    "recall": 0.0,
+    "over_extraction_rate_overall": 0.02823529411764706,
+    "precision": 0.7761194029850746,
+    "recall": 0.416,
     "repetition_rate": 0.0,
-    "schema_valid_rate": 0.0
+    "schema_valid_rate": 1.0
   },
   "num_samples": 50
 }
