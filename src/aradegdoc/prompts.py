@@ -17,7 +17,10 @@ SYSTEM_PROMPT: str = (
     "4. Preserve the exact digit script (Eastern Arabic ٠-٩ vs Western 0-9) in "
     "`date_raw`, `total_raw`, and `document_id`.\n"
     "5. For `date_iso`, output Gregorian `YYYY-MM-DD`; if the date is Hijri-only "
-    "or ambiguous, return null."
+    "or ambiguous, return null.\n"
+    "6. `currency` must be one of \"SAR\", \"YER\", \"AED\", \"USD\", \"OTHER\" "
+    "(output \"OTHER\" for any other visible currency such as EGP, L.E., EUR, KWD; "
+    "output null only if no currency is visible)."
 )
 
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: {{ paper_width_mm }}mm auto; margin: 2mm; }
+  body { font-family: "{{ font_family }}", "Arial", sans-serif; font-size: 9pt; line-height: 1.35; color: #000; margin: 0; padding: 2px; }
+  .center { text-align: center; }
+  .bold { font-weight: bold; }
+  .sep { border-top: 1px dashed #000; margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  .num { text-align: left; direction: ltr; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="center bold">{{ vendor_name }}</div>
+  <div class="center">Cafe Order / طلب مقهى</div>
+  <div class="sep"></div>
+  <div>Order: <span class="num">{{ document_id }}</span></div>
+  <div>Date: <span class="num">{{ date_raw }}</span></div>
+  <div class="sep"></div>
+  <table>
+    {% for item in items %}
+    <tr><td>{{ item.name }}</td><td class="num">{{ item.qty }}</td><td class="num">{{ item.total }}</td></tr>
+    {% endfor %}
+  </table>
+  <div class="sep"></div>
+  <table>
+    <tr><td>Subtotal</td><td class="num">{{ subtotal }}</td></tr>
+    <tr><td>VAT</td><td class="num">{{ tax_raw }}</td></tr>
+    <tr class="bold"><td>Total</td><td class="num">{{ total_raw }} {{ currency_display }}</td></tr>
+  </table>
+  <div class="sep"></div>
+  <div class="center">Enjoy your coffee!</div>
+</body>
+</html>
