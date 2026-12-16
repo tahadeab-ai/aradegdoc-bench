@@ -18,7 +18,7 @@ def parse_receipt_text(text: str) -> dict[str, object]:
             currency = code
             break
     return {
-        "document_type": "receipt",
+        "doc_type": "receipt",
         "document_id": None,
         "date_raw": date_match.group(1) if date_match else None,
         "date_iso": None,
