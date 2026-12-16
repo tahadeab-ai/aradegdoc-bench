@@ -36,7 +36,37 @@ def _render_html_to_pdf_bytes(html: str) -> bytes | None:
 
         return HTML(string=html).write_pdf()
     except (ImportError, OSError):
+        pass
+
+    import subprocess
+    import tempfile
+
+    browsers = (
+        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+    )
+    browser = next((b for b in browsers if b.exists()), None)
+    if browser is None:
         return None
+
+    with tempfile.TemporaryDirectory() as tmp:
+        html_path = Path(tmp) / "receipt.html"
+        pdf_path = Path(tmp) / "receipt.pdf"
+        html_path.write_text(html, encoding="utf-8")
+        subprocess.run(
+            [
+                str(browser),
+                "--headless",
+                "--disable-gpu",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={pdf_path}",
+                html_path.as_uri(),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return pdf_path.read_bytes()
 
 
 def _pillow_fallback_gray(width_px: int, lines: list[str], font_path: Path | None) -> Image.Image:
@@ -108,7 +138,10 @@ def generate_thermal_receipt(
         gt_currency = None
 
     font = select_arabic_font(seed)
-    font_family = font.family if font else "Noto Sans Arabic"
+    if font is None:
+        raise RuntimeError("No Arabic .ttf font found in assets/fonts/ or system font dirs.")
+    font_family = font.family
+    font_uri = font.path.resolve().as_uri()
 
     vendor_name = rng.choice(["سوبر ماركت النور", "صيدلية الشفاء", "مخبز البركة", "مقهى الأصالة"])
     doc_id = f"POS-{rng.randint(10000, 99999)}"
@@ -119,8 +152,11 @@ def generate_thermal_receipt(
     total_raw = f"{total_num:.2f}"
 
     items = [
-        {"name": "مياه معدنية / Water", "qty": 2, "price": "2.00", "total": "4.00"},
-        {"name": "خبز طازج / Bread", "qty": 1, "price": f"{subtotal - 4.0:.2f}", "total": f"{subtotal - 4.0:.2f}"},
+        {"name": "مياه معدنية / Water", "qty": "٢", "total": "4.00"},
+        {"name": "خبز طازج / Fresh Bread", "qty": "1", "total": "6.50"},
+        {"name": "حليب طازج / Fresh Milk", "qty": "2", "total": "14.00"},
+        {"name": "قهوة عربية / Arabic Coffee", "qty": "1", "total": "28.50"},
+        {"name": "شاي أخضر / Green Tea", "qty": "1", "total": f"{max(1.0, subtotal - 53.0):.2f}"},
     ]
 
     env = Environment(loader=FileSystemLoader(str(POS_TEMPLATES_DIR)), autoescape=True)
@@ -128,6 +164,7 @@ def generate_thermal_receipt(
     html = tmpl.render(
         paper_width_mm=paper_width_mm,
         font_family=font_family,
+        font_uri=font_uri,
         vendor_name=vendor_name,
         document_id=doc_id,
         date_raw=date_iso,
@@ -140,42 +177,46 @@ def generate_thermal_receipt(
         change_due="10.00",
     )
 
-    target_width_px = round((paper_width_mm / 25.4) * printer_dpi)
     pdf_bytes = _render_html_to_pdf_bytes(html)
-    if pdf_bytes is not None:
+    if pdf_bytes is None:
+        raise RuntimeError("WeasyPrint is required for thermal POS rendering (Pillow fallback disabled).")
+
+    import fitz
+
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    try:
+        page = doc[0]
+        if not page.get_fonts():
+            raise RuntimeError("Rendered PDF has no embedded fonts.")
+        target_bbox_px: tuple[int, int, int, int] | None = None
+        if occlude_l3:
+            rects = page.search_for(total_raw)
+            if not rects:
+                raise RuntimeError(f"Could not locate target field {total_raw!r} in PDF for L3 occlusion.")
+            r0 = rects[0]
+            scale = printer_dpi / 72.0
+            target_bbox_px = (
+                int(r0.x0 * scale),
+                int(r0.y0 * scale),
+                int(r0.x1 * scale),
+                int(r0.y1 * scale),
+            )
         if binarization_path == 1:
             bw = binarize_path1_noaa_from_pdf(pdf_bytes, printer_dpi)
         else:
-            import fitz
-
-            doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-            try:
-                pix = doc[0].get_pixmap(dpi=printer_dpi * 2, colorspace=fitz.csGRAY, alpha=False)
-                gray_2x = Image.frombytes("L", (pix.width, pix.height), pix.samples)
-            finally:
-                doc.close()
+            pix = page.get_pixmap(dpi=printer_dpi * 2, colorspace=fitz.csGRAY, alpha=False)
+            gray_2x = Image.frombytes("L", (pix.width, pix.height), pix.samples)
             bw = binarize_path2_coverage(gray_2x, threshold_t=threshold_t, seed=seed)
-    else:
-        lines = [
-            vendor_name,
-            f"Inv: {doc_id}  Date: {date_iso}",
-            "--------------------------------",
-            f"Subtotal: {subtotal:.2f}",
-            f"VAT: {tax_num:.2f}",
-            f"TOTAL: {total_raw} {currency_display}".strip(),
-        ]
-        if binarization_path == 1:
-            gray = _pillow_fallback_gray(target_width_px, lines, font.path if font else None)
-            bw = gray.point(lambda p: 0 if p < 128 else 255, mode="L")
-        else:
-            gray_2x = _pillow_fallback_gray(target_width_px * 2, lines, font.path if font else None)
-            bw = binarize_path2_coverage(gray_2x, threshold_t=threshold_t, seed=seed)
+    finally:
+        doc.close()
 
     bw = apply_print_defects(bw, seed=seed)
 
     occluder_bbox = None
     if camera_capture:
-        out_img, occluder_bbox = apply_smartphone_camera(bw, seed=seed, occlude_l3=occlude_l3)
+        out_img, occluder_bbox = apply_smartphone_camera(
+            bw, seed=seed, occlude_l3=occlude_l3, target_bbox_px=target_bbox_px
+        )
     else:
         out_img = bw.convert("RGB")
 

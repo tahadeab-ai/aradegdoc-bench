@@ -22,8 +22,13 @@ def test_font_registry_records_sha256() -> None:
 def test_thermal_receipt_dimensions_80mm_and_58mm() -> None:
     r80 = generate_thermal_receipt(seed=1, paper_width_mm=80, printer_dpi=203, camera_capture=False)
     r58 = generate_thermal_receipt(seed=2, paper_width_mm=58, printer_dpi=203, camera_capture=False)
+    r80_cam = generate_thermal_receipt(seed=3, paper_width_mm=80, printer_dpi=203, camera_capture=True, occlude_l3=True)
     assert 570 <= r80.image.width <= 660
     assert 380 <= r58.image.width <= 470
+    assert r80.image.height > r80.image.width * 1.3
+    assert r58.image.height > r58.image.width * 1.3
+    assert r80_cam.image.height > r80_cam.image.width * 1.3
+    assert r80_cam.occluder_bbox is not None
 
 
 def test_path2_coverage_binarization_threshold_sensitivity() -> None:

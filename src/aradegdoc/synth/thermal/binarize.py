@@ -10,7 +10,7 @@ def binarize_path1_noaa_from_pdf(pdf_bytes: bytes, dpi: int) -> Image.Image:
     """Path 1: Native printer DPI with PyMuPDF anti-aliasing disabled, then 1-bit."""
     import fitz
 
-    prev_aa = fitz.TOOLS.set_aa_level(0)
+    fitz.TOOLS.set_aa_level(0)
     try:
         doc = fitz.open(stream=pdf_bytes, filetype="pdf")
         try:
@@ -20,7 +20,7 @@ def binarize_path1_noaa_from_pdf(pdf_bytes: bytes, dpi: int) -> Image.Image:
         finally:
             doc.close()
     finally:
-        fitz.TOOLS.set_aa_level(prev_aa)
+        fitz.TOOLS.set_aa_level(8)
     arr = np.asarray(gray, dtype=np.uint8)
     bw = np.where(arr < 128, 0, 255).astype(np.uint8)
     return Image.fromarray(bw, mode="L")

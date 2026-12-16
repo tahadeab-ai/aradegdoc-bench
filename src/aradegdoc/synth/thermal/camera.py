@@ -11,6 +11,7 @@ def apply_smartphone_camera(
     *,
     seed: int,
     occlude_l3: bool = False,
+    target_bbox_px: tuple[int, int, int, int] | None = None,
 ) -> tuple[Image.Image, tuple[int, int, int, int] | None]:
     """Simulate smartphone capture of a thermal receipt on a dark tabletop."""
     rng = np.random.default_rng(seed)
@@ -46,13 +47,16 @@ def apply_smartphone_camera(
 
     occluder_bbox: tuple[int, int, int, int] | None = None
     if occlude_l3:
+        if target_bbox_px is None:
+            raise ValueError("target_bbox_px is required when occlude_l3=True")
         draw = ImageDraw.Draw(canvas)
         cw, ch = canvas.size
-        ox1 = int(cw * rng.uniform(0.15, 0.45))
-        oy1 = int(ch * rng.uniform(0.45, 0.72))
-        ox2 = min(cw - 4, ox1 + int(cw * 0.38))
-        oy2 = min(ch - 4, oy1 + int(ch * 0.14))
-        draw.rectangle([ox1, oy1, ox2, oy2], fill=(20, 20, 22))
+        tx1, ty1, tx2, ty2 = target_bbox_px
+        ox1 = max(0, tx1 + pad - 5)
+        oy1 = max(0, ty1 + pad - 5)
+        ox2 = min(cw - 1, tx2 + pad + 5)
+        oy2 = min(ch - 1, ty2 + pad + 5)
+        draw.rectangle([ox1, oy1, ox2, oy2], fill=(22, 22, 24))
         occluder_bbox = (ox1, oy1, ox2, oy2)
 
     # Slight camera defocus

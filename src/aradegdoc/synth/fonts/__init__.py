@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import random
 from dataclasses import dataclass
 from pathlib import Path
 
 MANIFEST_PATH = Path(__file__).with_name("manifest.json")
+ASSETS_FONTS_DIR = Path(__file__).resolve().parents[4] / "assets" / "fonts"
 
 _SYSTEM_FONT_DIRS: tuple[Path, ...] = (
+    ASSETS_FONTS_DIR,
     Path("/usr/share/fonts"),
     Path("/usr/local/share/fonts"),
     Path.home() / ".local/share/fonts",
-    Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts",
 )
 
 
