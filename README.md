@@ -127,6 +127,24 @@ PY
 python -m aradegdoc.eval smoke-local/samples.jsonl smoke-local/predictions.jsonl
 ```
 
+## Local Deployment (GGUF / llama.cpp / Ollama)
+
+Quantized GGUF weights and the multimodal vision projector (`mmproj`) for **AraDegDoc-VLM-2B v2.0.1** are published at [`tahadhiab/aradegdoc-vlm-gguf`](https://huggingface.co/tahadhiab/aradegdoc-vlm-gguf):
+
+| File | Size | Purpose |
+|---|---|---|
+| `aradegdoc-vlm-2b-Q4_K_M.gguf` | 1225.67 MB (1.197 GiB) | 4-bit quantized language model (recommended) |
+| `aradegdoc-vlm-2b-Q8_0.gguf` | 1918.81 MB (1.874 GiB) | 8-bit quantized language model |
+| `mmproj-aradegdoc-vlm-2b-f16.gguf` | 637.27 MB (0.622 GiB) | FP16 vision projector (required for image input) |
+
+```bash
+# llama.cpp multimodal CLI
+llama-mtmd-cli -m aradegdoc-vlm-2b-Q4_K_M.gguf --mmproj mmproj-aradegdoc-vlm-2b-f16.gguf --image doc.png -p "Extract the document fields..." -n 256 --temp 0
+
+# Ollama (place GGUFs and Modelfile in the same directory)
+ollama create aradegdoc-vlm -f Modelfile
+```
+
 ## Citation
 
 ```bibtex
