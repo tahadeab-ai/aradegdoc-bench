@@ -17,20 +17,14 @@ def parse_receipt_text(text: str) -> dict[str, object]:
         if re.search(rf"\b{code}\b", text, re.IGNORECASE):
             currency = code
             break
-    return {
-        "doc_type": "receipt",
-        "document_id": None,
-        "date_raw": date_match.group(1) if date_match else None,
-        "date_iso": None,
-        "vendor_name": None,
-        "total_raw": total_match.group(1) if total_match else None,
-        "total_num": None,
-        "currency": currency,
-        "tax_num": None,
-        "is_handwritten": False,
-        "has_stamp": False,
-        "line_items": [],
-    }
+    from aradegdoc.schema import DocRecord
+
+    return DocRecord(
+        doc_type="receipt",
+        date_raw=date_match.group(1) if date_match else None,
+        total_raw=total_match.group(1) if total_match else None,
+        currency=currency,
+    ).model_dump(mode="json")
 
 
 def main() -> None:
