@@ -1,13 +1,14 @@
 # AraDegDoc-Bench
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![CI verify](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml)
-[![Build Technical Report PDF](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml/badge.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml)
-[![Release v2.0.1](https://img.shields.io/badge/Release-v2.0.1-orange.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v2.0.1)
-[![Frozen Eval](https://img.shields.io/badge/Eval%20Engine-v0.1.0--eval--freeze-brightgreen.svg)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v0.1.0-eval-freeze)
-[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-aradegdoc--bench-yellow.svg)](https://huggingface.co/datasets/tahadhiab/aradegdoc-bench)
-[![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-aradegdoc--vlm-yellow.svg)](https://huggingface.co/tahadhiab/aradegdoc-vlm)
-[![HF Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Space-Live%20Demo-blue.svg)](https://huggingface.co/spaces/tahadhiab/aradegdoc-demo)
+[![Source license: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315D91?style=flat-square)](LICENSE)
+[![Latest stable release](https://img.shields.io/github/v/release/tahadeab-ai/aradegdoc-bench?style=flat-square)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/latest)
+[![Benchmark CI status](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/ci.yml)
+[![Technical report build status](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml/badge.svg?branch=main)](https://github.com/tahadeab-ai/aradegdoc-bench/actions/workflows/build-paper.yml)
+
+[![Hugging Face dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-FFCA28?style=flat-square&logo=huggingface&logoColor=212529)](https://huggingface.co/datasets/tahadhiab/aradegdoc-bench)
+[![Hugging Face model](https://img.shields.io/badge/Hugging%20Face-Model-FFCA28?style=flat-square&logo=huggingface&logoColor=212529)](https://huggingface.co/tahadhiab/aradegdoc-vlm)
+[![Hugging Face demo Space](https://img.shields.io/badge/Hugging%20Face-Demo%20Space-FFCA28?style=flat-square&logo=huggingface&logoColor=212529)](https://huggingface.co/spaces/tahadhiab/aradegdoc-demo)
+[![Frozen evaluation engine](https://img.shields.io/badge/Evaluation-Frozen%20engine-4C5B77?style=flat-square)](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v0.1.0-eval-freeze)
 
 **AraDegDoc-Bench** is an abstention-calibrated paired degradation benchmark (`L0`–`L3`) and fine-tuned 2B Vision-Language Model (`tahadhiab/aradegdoc-vlm`) for Arabic and bilingual (Arabic/English) structured JSON document extraction. It isolates visual degradation effects from layout complexity, enforces strict Pydantic v2 nullability with 3-state field ground truth (`present | absent | illegible`), preserves Eastern Arabic-Indic (`٠-٩`) vs. Western (`0-9`) numeral scripts, and evaluates all models under a frozen scoring engine (`v0.1.0-eval-freeze`) with `base_doc_id` Cluster Bootstrap 95% confidence intervals.
 
