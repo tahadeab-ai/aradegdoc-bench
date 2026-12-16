@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    {"family": "Noto Naskh Arabic", "license": "OFL-1.1", "filenames": ["NotoNaskhArabic-Regular.ttf", "NotoNaskhArabic[wght].ttf"]},
+    {"family": "Amiri", "license": "OFL-1.1", "filenames": ["Amiri-Regular.ttf"]},
+    {"family": "Noto Sans Arabic", "license": "OFL-1.1", "filenames": ["NotoSansArabic-Regular.ttf", "NotoSansArabic[wght].ttf"]},
+    {"family": "Cairo", "license": "OFL-1.1", "filenames": ["Cairo-Regular.ttf", "Cairo[slnt,wght].ttf"]},
+    {"family": "Tajawal", "license": "OFL-1.1", "filenames": ["Tajawal-Regular.ttf"]},
+    {"family": "IBM Plex Sans Arabic", "license": "OFL-1.1", "filenames": ["IBMPlexSansArabic-Regular.ttf"]},
+    {"family": "Noto Kufi Arabic", "license": "OFL-1.1", "filenames": ["NotoKufiArabic-Regular.ttf"]},
+    {"family": "Scheherazade New", "license": "OFL-1.1", "filenames": ["ScheherazadeNew-Regular.ttf"]},
+    {"family": "Readex Pro", "license": "OFL-1.1", "filenames": ["ReadexPro-Regular.ttf"]},
+    {"family": "Almarai", "license": "OFL-1.1", "filenames": ["Almarai-Regular.ttf"]}
+  ]
+}

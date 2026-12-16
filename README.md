@@ -50,7 +50,7 @@
 | Qwen/Qwen3-VL-4B-Instruct | smoke_20 | 0.6126 | 0.0889 | 0.1200 | 0.1111 |
 <!-- BENCHMARK_TABLE_END -->
 
-### Real-World & OOD (`test_real` — 100 `LedgerLens` + 50 `CORU` Receipts)
+### Real-World & OOD (`test_real` — 100 External Synthetic `LedgerLens` + 50 Natural Smartphone `CORU` Receipts)
 
 | Model | LedgerLens KV-F1 (n=100) | LedgerLens OE | CORU KV-F1 (n=50) | CORU OE |
 | --- | --- | --- | --- | --- |

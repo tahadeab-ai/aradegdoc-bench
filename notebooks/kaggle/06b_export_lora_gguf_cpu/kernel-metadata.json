@@ -1,0 +1,15 @@
+{
+  "id": "tahadhiab/aradegdoc-export-lora-gguf-cpu",
+  "title": "AraDegDoc Export LoRA GGUF CPU",
+  "code_file": "06b_export_lora_gguf_cpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tahadhiab/hf-token-secret"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

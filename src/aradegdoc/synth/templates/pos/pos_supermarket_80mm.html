@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'AraThermal'; src: url('{{ font_uri }}'); }
+  @page { size: 80mm 145mm; margin: 4mm; }
+  html, body { width: 100%; direction: rtl; font-family: 'AraThermal', sans-serif; font-size: 9.5pt; line-height: 1.45; color: #000; margin: 0; padding: 0; }
+  .center { text-align: center; }
+  .bold { font-weight: bold; }
+  .sep { border-top: 1px dashed #000; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  td { padding: 2px 0; vertical-align: top; }
+  .num { text-align: left; direction: ltr; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="center bold" style="font-size: 11pt;">{{ vendor_name }}</div>
+  <div class="center">فاتورة ضريبية مبسطة / Simplified Tax Invoice</div>
+  <div class="center">الرقم الضريبي / VAT ID: <span class="num">300145892000003</span></div>
+  <div class="sep"></div>
+  <table>
+    <tr><td>رقم الفاتورة / Inv:</td><td class="num">{{ document_id }}</td></tr>
+    <tr><td>التاريخ / Date:</td><td class="num">{{ date_raw }} 14:25</td></tr>
+  </table>
+  <div class="sep"></div>
+  <table>
+    <tr class="bold"><td>الصنف / Item</td><td class="num">الكمية</td><td class="num">السعر</td></tr>
+    {% for item in items %}
+    <tr><td>{{ item.name }}</td><td class="num">{{ item.qty }}</td><td class="num">{{ item.total }}</td></tr>
+    {% endfor %}
+  </table>
+  <div class="sep"></div>
+  <table>
+    <tr><td>المجموع الفرعي / Subtotal</td><td class="num">{{ subtotal }}</td></tr>
+    <tr><td>ضريبة القيمة المضافة / VAT (15%)</td><td class="num">{{ tax_raw }}</td></tr>
+    <tr class="bold" style="font-size: 10.5pt;"><td>الإجمالي / TOTAL</td><td class="num">{{ total_raw }} {{ currency_display }}</td></tr>
+    <tr><td>نقداً / Cash</td><td class="num">{{ cash_paid }}</td></tr>
+    <tr><td>الباقي / Change</td><td class="num">{{ change_due }}</td></tr>
+  </table>
+  <div class="sep"></div>
+  <div class="center">شكراً لتسوقكم معنا / Thank you for shopping</div>
+</body>
+</html>
