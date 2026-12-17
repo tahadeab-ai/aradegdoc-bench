@@ -1,0 +1,44 @@
+{
+  "version": "v2.1.0",
+  "total_samples": 3130,
+  "split_counts": {
+    "train": 1468,
+    "val": 368,
+    "test_paired": 364,
+    "train_real_mix": 280,
+    "train_thermal_pos": 500,
+    "test_real": 150
+  },
+  "zero_leakage_verified": true,
+  "font_distribution": {
+    "Noto Sans Arabic": 89,
+    "Noto Kufi Arabic": 83,
+    "Noto Naskh Arabic": 86,
+    "Amiri": 70,
+    "Cairo": 86,
+    "Tajawal": 86
+  },
+  "currency_gt_distribution": {
+    "OTHER": 175,
+    "YER": 52,
+    "USD": 53,
+    "AED": 48,
+    "null": 125,
+    "SAR": 47
+  },
+  "template_distribution": {
+    "pos_supermarket_80mm.html": 125,
+    "pos_pharmacy_80mm.html": 125,
+    "pos_bakery_58mm.html": 125,
+    "pos_cafe_80mm.html": 125
+  },
+  "dpi_distribution": {
+    "203": 425,
+    "300": 75
+  },
+  "binarization_distribution": {
+    "1": 250,
+    "2": 250
+  },
+  "occlude_l3_count": 75
+}

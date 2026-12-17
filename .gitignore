@@ -13,3 +13,5 @@ venv/
 .env
 data/raw/
 artifacts/tmp/
+
+reports/*visual_audit*.html
