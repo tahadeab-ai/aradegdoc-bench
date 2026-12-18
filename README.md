@@ -127,6 +127,12 @@ PY
 python -m aradegdoc.eval smoke-local/samples.jsonl smoke-local/predictions.jsonl
 ```
 
+## Security & Reproducibility
+
+- **Pinned Hugging Face Revisions:** Pin `revision` explicitly when calling `resolve_latest_hf_checkpoint(..., revision="<commit-sha>")` or `ResumableJSONLWriter(..., hf_revision="<commit-sha>")`, or set `ARADEGDOC_HF_REVISION` (or `HF_REVISION`) in the environment to avoid mutable `main` branch fetches.
+- **Environment-Only Tokens:** Authentication tokens are read strictly from `HF_TOKEN` in the environment; never hardcode tokens in configs or scripts.
+- **Checksum Verification:** Verify downloaded model weights and release artifacts with SHA-256 (`sha256sum <file>` on Linux/macOS or `Get-FileHash <file> -Algorithm SHA256` in PowerShell) before evaluation or deployment.
+
 ## Citation
 
 ```bibtex

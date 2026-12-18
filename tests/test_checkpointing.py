@@ -92,3 +92,54 @@ def test_report_check_passes_after_generation_and_fails_on_tamper(tmp_path: Path
         ["--check", "--readme", str(readme_path), "--artifacts-dir", str(artifacts_dir)]
     )
     assert rc_fail == 1
+
+
+def test_hf_checkpoint_and_jsonl_forward_pinned_revision_and_env_token(
+    tmp_path: Path, monkeypatch  # type: ignore[no-untyped-def]
+) -> None:
+    monkeypatch.setenv("HF_TOKEN", "hf_env_secret_token")
+    monkeypatch.setenv("ARADEGDOC_HF_REVISION", "a1b2c3d4")
+
+    download_calls: list[dict[str, object]] = []
+
+    def fake_hf_hub_download(**kwargs: object) -> str:
+        download_calls.append(dict(kwargs))
+        target = tmp_path / "remote.jsonl"
+        target.write_text('{"sample_id": "s99"}\n', encoding="utf-8")
+        return str(target)
+
+    monkeypatch.setattr(checkpointing, "hf_hub_download", fake_hf_hub_download)
+
+    writer = ResumableJSONLWriter(
+        local_path=tmp_path / "local.jsonl",
+        hf_repo_id="org/dataset-repo",
+        hf_path_in_repo="preds.jsonl",
+    )
+    assert writer.load_completed_ids() == {"s99"}
+    assert download_calls[0]["revision"] == "a1b2c3d4"
+    assert download_calls[0]["token"] == "hf_env_secret_token"
+
+    list_calls: list[dict[str, object]] = []
+    snapshot_calls: list[dict[str, object]] = []
+
+    class FakeHfApi:
+        def __init__(self, token=None):  # type: ignore[no-untyped-def]
+            self.token = token
+
+        def list_repo_files(self, **kwargs: object) -> list[str]:
+            list_calls.append({"token": self.token, **kwargs})
+            return ["checkpoint-10/config.json"]
+
+    def fake_snapshot_download(**kwargs: object) -> str:
+        snapshot_calls.append(dict(kwargs))
+        return str(tmp_path)
+
+    monkeypatch.setattr(checkpointing, "HfApi", FakeHfApi)
+    monkeypatch.setattr(checkpointing, "snapshot_download", fake_snapshot_download)
+
+    ckpt = resolve_latest_hf_checkpoint("org/model-repo", tmp_path, revision="deadbeef")
+    assert ckpt == tmp_path / "checkpoint-10"
+    assert list_calls[0]["revision"] == "deadbeef"
+    assert list_calls[0]["token"] == "hf_env_secret_token"
+    assert snapshot_calls[0]["revision"] == "deadbeef"
+    assert snapshot_calls[0]["token"] == "hf_env_secret_token"
