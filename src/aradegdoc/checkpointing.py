@@ -13,6 +13,14 @@ from huggingface_hub import HfApi, hf_hub_download, snapshot_download
 from huggingface_hub.utils import EntryNotFoundError
 
 _CHECKPOINT_DIR_RE = re.compile(r"^(checkpoint-(\d+))(?:/|$)")
+DEFAULT_HF_REVISION = os.getenv("ARADEGDOC_HF_REVISION") or os.getenv("HF_REVISION")
+
+
+def resolve_hf_revision(revision: str | None = None) -> str | None:
+    """Return an explicit or environment-configured Hugging Face revision."""
+    if revision:
+        return revision
+    return os.getenv("ARADEGDOC_HF_REVISION") or os.getenv("HF_REVISION") or DEFAULT_HF_REVISION
 
 
 class ResumableJSONLWriter:
@@ -24,23 +32,29 @@ class ResumableJSONLWriter:
         hf_repo_id: str | None = None,
         hf_path_in_repo: str | None = None,
         sync_every: int = 25,
+        hf_revision: str | None = None,
     ) -> None:
         self.local_path = Path(local_path)
         self.hf_repo_id = hf_repo_id
         self.hf_path_in_repo = hf_path_in_repo or self.local_path.name
         self.sync_every = sync_every
+        self.hf_revision = resolve_hf_revision(hf_revision)
         self._write_count = 0
 
     def load_completed_ids(self) -> set[str]:
         """Return sample_ids already written locally or in the remote HF dataset."""
         if self.hf_repo_id and not self.local_path.exists():
             try:
-                downloaded = hf_hub_download(
-                    repo_id=self.hf_repo_id,
-                    filename=self.hf_path_in_repo,
-                    repo_type="dataset",
-                    token=os.getenv("HF_TOKEN"),
-                )
+                download_kwargs: dict[str, Any] = {
+                    "repo_id": self.hf_repo_id,
+                    "filename": self.hf_path_in_repo,
+                    "repo_type": "dataset",
+                    "token": os.getenv("HF_TOKEN"),
+                }
+                revision = resolve_hf_revision(self.hf_revision)
+                if revision is not None:
+                    download_kwargs["revision"] = revision
+                downloaded = hf_hub_download(**download_kwargs)
                 self.local_path.parent.mkdir(parents=True, exist_ok=True)
                 if Path(downloaded).resolve() != self.local_path.resolve():
                     shutil.copyfile(downloaded, self.local_path)
@@ -88,11 +102,19 @@ class ResumableJSONLWriter:
         )
 
 
-def resolve_latest_hf_checkpoint(hf_repo_id: str, local_dir: Path) -> Path | None:
+def resolve_latest_hf_checkpoint(
+    hf_repo_id: str,
+    local_dir: Path,
+    revision: str | None = None,
+) -> Path | None:
     """Download and return the highest checkpoint-<step> directory from HF Hub, or None."""
     token = os.getenv("HF_TOKEN")
+    resolved_revision = resolve_hf_revision(revision)
     api = HfApi(token=token)
-    files = api.list_repo_files(repo_id=hf_repo_id, repo_type="model")
+    list_kwargs: dict[str, Any] = {"repo_id": hf_repo_id, "repo_type": "model"}
+    if resolved_revision is not None:
+        list_kwargs["revision"] = resolved_revision
+    files = api.list_repo_files(**list_kwargs)
 
     best_step = -1
     latest_dir: str | None = None
@@ -110,11 +132,14 @@ def resolve_latest_hf_checkpoint(hf_repo_id: str, local_dir: Path) -> Path | Non
 
     local_dir = Path(local_dir)
     local_dir.mkdir(parents=True, exist_ok=True)
-    snapshot_download(
-        repo_id=hf_repo_id,
-        repo_type="model",
-        local_dir=str(local_dir),
-        allow_patterns=[f"{latest_dir}/*"],
-        token=token,
-    )
+    download_kwargs: dict[str, Any] = {
+        "repo_id": hf_repo_id,
+        "repo_type": "model",
+        "local_dir": str(local_dir),
+        "allow_patterns": [f"{latest_dir}/*"],
+        "token": token,
+    }
+    if resolved_revision is not None:
+        download_kwargs["revision"] = resolved_revision
+    snapshot_download(**download_kwargs)
     return local_dir / latest_dir
