@@ -1,0 +1,15 @@
+{
+  "id": "tahadhiab/aradegdoc-v2-1-1-calibrated-thermal-train-eval",
+  "title": "AraDegDoc v2 1 1 calibrated thermal train eval",
+  "code_file": "10_train_eval_v2_1_1_calibrated_thermal.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tahadhiab/hf-token-secret"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
