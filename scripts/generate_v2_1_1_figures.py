@@ -5,6 +5,7 @@ Strictly uses verified numbers from the AraDegDoc-Bench v2.0.1 -> v2.1.0 -> v2.1
 """
 
 from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -47,7 +48,6 @@ def make_ablation_trajectory() -> Path:
     x = np.arange(len(stages))
     w = 0.20
 
-    kv_f1 = [0.8871, 0.8727, 0.8726]
     overall_oe = [0.0141, 0.0316, 0.0255]
     illeg_oe = [0.0145, 0.1304, 0.0580]  # v2.0.1 not exceeded; plot verified points
     fa = [0.0129, 0.0115, 0.0115]
@@ -121,8 +121,8 @@ def make_ablation_trajectory() -> Path:
         fontsize=7.1,
         fontweight="bold",
         color="#92400E",
-        bbox=dict(boxstyle="round,pad=0.25", fc="#FEF3C7", ec="#F59E0B", lw=0.8),
-        arrowprops=dict(arrowstyle="->", color="#D97706", lw=0.9),
+        bbox={"boxstyle": "round,pad=0.25", "fc": "#FEF3C7", "ec": "#F59E0B", "lw": 0.8},
+        arrowprops={"arrowstyle": "->", "color": "#D97706", "lw": 0.9},
     )
     ax2.annotate(
         "ΔKV-F1 vs v2.0.1\n+0.0278 (p=0.0140)",
@@ -132,8 +132,8 @@ def make_ablation_trajectory() -> Path:
         fontsize=7.1,
         fontweight="bold",
         color="#065F46",
-        bbox=dict(boxstyle="round,pad=0.25", fc="#D1FAE5", ec="#10B981", lw=0.8),
-        arrowprops=dict(arrowstyle="->", color="#059669", lw=0.9),
+        bbox={"boxstyle": "round,pad=0.25", "fc": "#D1FAE5", "ec": "#10B981", "lw": 0.8},
+        arrowprops={"arrowstyle": "->", "color": "#059669", "lw": 0.9},
     )
 
     ax2.set_xticks(x)
