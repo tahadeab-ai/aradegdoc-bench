@@ -12,12 +12,32 @@
 
 **AraDegDoc-Bench** is an abstention-calibrated paired degradation benchmark (`L0`–`L3`) and fine-tuned 2B Vision-Language Model (`tahadhiab/aradegdoc-vlm`) for Arabic and bilingual (Arabic/English) structured JSON document extraction. It isolates visual degradation effects from layout complexity, enforces strict Pydantic v2 nullability with 3-state field ground truth (`present | absent | illegible`), preserves Eastern Arabic-Indic (`٠-٩`) vs. Western (`0-9`) numeral scripts, and evaluates all models under a frozen scoring engine (`v0.1.0-eval-freeze`) with `base_doc_id` Cluster Bootstrap 95% confidence intervals.
 
-## Executive Summary (v2.0.0)
+## Executive Summary (v2.1.1)
 
-- **+0.4567 KV-F1 over base `Qwen3.5-2B`** on `test_paired` (`0.4304 -> 0.8871`, 95% CI `[0.8726, 0.9028]`), and `+0.3327` over `numind/NuExtract3` (`0.5544`) at less than half the VRAM (`5.006 GB` vs `10.888 GB`).
-- **30.9x lower over-extraction** on null fields (`0.4359 -> 0.0141` overall; `0.0000` on `L0`–`L2`) with `0.0129` false abstention and `1.0000` JSON parse & schema validity.
-- **Zero numeral script errors** (`0.2142 -> 0.0000`), preserving verbatim `٠-٩` vs `0-9` digits.
-- **Strong Real-Domain Transfer (`test_real`, `n=150`)**: Reaches **0.9688 KV-F1** (`0.0000` over-extraction, `0.0000` false abstention) on 100 `LedgerLens` invoices, and improves zero-shot OOD extraction on 50 real `CORU` smartphone receipts (`0.1983 -> 0.2430` KV-F1, ahead of `NuExtract3` at `0.2141`).
+- **Official `v2.1.1` (`calibrated-thermal`) promotion** (`tahadhiab/aradegdoc-vlm` `main` & tag `v2.1.1`; previous `v2.0.1` permanently preserved under `revision="v2.0.1"`): Adds synthetic thermal POS transfer (`train_thermal_pos`, 500 samples) + L3 abstention calibration while retaining `0.0000` numeral script errors and `17.1x` lower hallucination than base `Qwen3.5-2B` (`0.4359 -> 0.0255`).
+- **Significant zero-shot `CORU` transfer (`n=50`)**: **`+0.0278` paired bootstrap ΔKV-F1 (`p=0.0140`)** over `v2.0.1`, recovering schema validity from `0.8400 -> 0.9800` and halving `NumErr` (`0.0500 -> 0.0250`).
+- **L3 Abstention Calibration verified**: Cuts `test_paired` **Illegible OE** from `0.1304` (`v2.1.0-synth-thermal`) to **`0.0580`** (clearing the `<= 0.08` gate). Transparent note: `Overall OE` is `0.0255` vs the `0.0200` gate — still `17.1x` lower than Base (`0.4359`).
+- **Strong `v2.0.1` baseline preserved**: `+0.4567 KV-F1 over base Qwen3.5-2B` on `test_paired` (`0.4304 -> 0.8871`, 95% CI `[0.8726, 0.9028]`), `30.9x` lower OE (`0.4359 -> 0.0141`), and `0.9688 KV-F1` (`0.0000` OE) on 100 `LedgerLens` invoices.
+
+<p align="center">
+  <img src="paper/figures/v2_1_1_ablation_trajectory.png" alt="3-Way Thermal POS and L3 Abstention Calibration Ablation" width="49%" />
+  <img src="paper/figures/v2_1_1_benchmark_overview.png" alt="Cross-Benchmark Performance and Hallucination Reduction" width="49%" />
+</p>
+
+### 3-Way Ablation (`v2.0.1` -> `v2.1.0-synth-thermal` -> `v2.1.1-calibrated-thermal`)
+
+| Model / Revision | `test_paired` KV-F1 | `Overall OE` | `Illegible OE` (gate ≤0.08) | `test_paired` FA | `CORU` Schema Validity | `CORU` NumErr | `CORU` FA | `CORU` Paired Bootstrap ΔKV-F1 vs `v2.0.1` |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `v2.0.1` (`revision="v2.0.1"`) | **0.8871** | **0.0141** | **0.0145** | 0.0129 | 0.8400 | 0.0500 | 0.1920 | Baseline |
+| `v2.1.0-synth-thermal` (`ablation`) | 0.8727 | 0.0316 | 0.1304 | **0.0115** | **1.0000** | **0.0208** | **0.0640** | `+0.0261` (`p=0.0250`) |
+| **`v2.1.1` (`main` default)** | 0.8726 | 0.0255* | **0.0580** | **0.0115** | 0.9800 | 0.0250 | 0.1360 | **`+0.0278` (`p=0.0140`)** |
+
+*\*Transparent gate note: `v2.1.1` `Overall OE` (`0.0255`) sits slightly above the `0.0200` strict synthetic gate, yet remains **17.1× lower** than `Qwen3.5-2B Base` (`0.4359`) and cuts `Illegible OE` by more than half vs `v2.1.0` (`0.1304 -> 0.0580`). `CORU` (`n=50`) contains partial ground-truth annotations (`date_iso`: 3/50, `total_raw`: 16/50), which depresses absolute F1 across all models.*
+
+### Model Selection / Operating Point Guide
+
+- **`v2.1.1` (`main` default — recommended for real-world & mobile):** Best for thermal POS receipts and edge/Ollama deployment (`CORU +0.0278 ΔF1, p=0.0140`, `98%` schema validity, `0.0580` Illegible OE, `0.0000` `test_paired` NumErr).
+- **`v2.0.1` (`revision="v2.0.1"` — maximum synthetic abstention strictness):** Best when strict synthetic abstention is paramount (`test_paired` OE `0.0141`, `30.9×` lower than Base, `KV-F1 0.8871`).
 
 <p align="center">
   <img src="paper/figures/degradation_curves.png" alt="Paired L0-L3 Degradation Curves" width="48%" />
@@ -29,7 +49,7 @@
 | Component | Link | Visibility |
 | --- | --- | --- |
 | Code & Frozen Eval | https://github.com/tahadeab-ai/aradegdoc-bench | Public |
-| Technical Report PDF | https://github.com/tahadeab-ai/aradegdoc-bench/releases/download/v2.0.1/aradegdoc_technical_report.pdf | Public (`v2.0.1`) |
+| Technical Report PDF | https://github.com/tahadeab-ai/aradegdoc-bench/releases/download/v2.1.1/aradegdoc_technical_report.pdf | Public (`v2.1.1`) |
 | Benchmark Dataset | https://huggingface.co/datasets/tahadhiab/aradegdoc-bench | Public |
 | Fine-Tuned Model (`2B`) | https://huggingface.co/tahadhiab/aradegdoc-vlm | Public |
 | Live Interactive Demo | https://huggingface.co/spaces/tahadhiab/aradegdoc-demo | Public |
