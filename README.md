@@ -46,14 +46,16 @@
 
 ## Project Ecosystem
 
-| Component | Link | Visibility |
+| Component | Link | Version / Notes |
 | --- | --- | --- |
-| Code & Frozen Eval | https://github.com/tahadeab-ai/aradegdoc-bench | Public |
-| Technical Report PDF | https://github.com/tahadeab-ai/aradegdoc-bench/releases/download/v2.1.1/aradegdoc_technical_report.pdf | Public (`v2.1.1`) |
-| Benchmark Dataset | https://huggingface.co/datasets/tahadhiab/aradegdoc-bench | Public |
-| Fine-Tuned Model (`2B`) | https://huggingface.co/tahadhiab/aradegdoc-vlm | Public |
-| Live Interactive Demo | https://huggingface.co/spaces/tahadhiab/aradegdoc-demo | Public |
-| Evaluation Logs & Runs | https://huggingface.co/datasets/tahadhiab/aradegdoc-runs | Private |
+| **Python SDK (`PyPI`)** | https://pypi.org/project/aradockit/ | `pip install aradockit` (`v0.4.0`) |
+| **SDK + Bilingual Android App** | https://github.com/tahadeab-ai/aradockit | Thin APK (`15.53 MiB`): [v0.4.0 Release](https://github.com/tahadeab-ai/aradockit/releases/tag/v0.4.0) |
+| **Benchmark & Technical Report** | https://github.com/tahadeab-ai/aradegdoc-bench | [`v2.1.1` Release + PDF](https://github.com/tahadeab-ai/aradegdoc-bench/releases/tag/v2.1.1) |
+| **OTA Model Registry** | https://github.com/tahadeab-ai/edge-modelops-registry | [`model-v1.0.4`](https://github.com/tahadeab-ai/edge-modelops-registry/releases/tag/model-v1.0.4) |
+| **HF Model (FP16 LoRA)** | https://huggingface.co/tahadhiab/aradegdoc-vlm | `v2.1.1`, `v2.0.1` tagged |
+| **HF GGUF / Ollama / Mobile LoRA** | https://huggingface.co/tahadhiab/aradegdoc-vlm-gguf | `1,407+` downloads (`v2.1.1`, `v2.0.1`) |
+| **HF Dataset** | https://huggingface.co/datasets/tahadhiab/aradegdoc-bench | `3,130` samples (`v2.1.0`, `v2.0.1`) |
+| **HF Live Demo Space** | https://huggingface.co/spaces/tahadhiab/aradegdoc-demo | Interactive Gradio demo |
 
 ## Benchmark Results
 
