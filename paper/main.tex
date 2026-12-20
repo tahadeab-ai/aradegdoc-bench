@@ -26,7 +26,7 @@
   Hugging Face: \href{https://huggingface.co/tahadhiab}{\texttt{tahadhiab}}
 }
 
-\date{December 2026}
+\date{December 2026 --- Release \texttt{v2.1.1}}
 
 \begin{document}
 
@@ -207,6 +207,36 @@ Table~\ref{tab:test_real} reports \texttt{test\_real} ($n=150$) split into its t
 \end{table}
 
 On \texttt{LedgerLens}, mixed synthetic+real LoRA lifts \texttt{AraDegDoc-VLM-2B} to \textbf{0.9688 KV-F1} (95\% CI: $[0.9500, 0.9838]$) with \textbf{0.0000} over-extraction, \textbf{0.0000} false abstention, and \textbf{0.0000} numeral script error. On completely unseen \texttt{CORU} smartphone receipts, all models face substantial layout/camera-noise shift, yet \texttt{AraDegDoc-VLM-2B} improves over base \texttt{Qwen3.5-2B} ($0.1983 \rightarrow 0.2430$ KV-F1) and outperforms \texttt{NuExtract3} ($0.2141$) while cutting over-extraction ($0.5929 \rightarrow 0.4753$).
+
+\subsection{Thermal POS Domain Transfer \& L3 Abstention Calibration (\texttt{v2.1.0} $\rightarrow$ \texttt{v2.1.1})}
+To close the smartphone thermal-receipt gap observed on \texttt{CORU} ($n=50$, pure zero-shot), we introduced 500 synthetic thermal POS samples (\texttt{train\_thermal\_pos}) in \texttt{v2.1.0-synth-thermal}, followed by L3 abstention calibration in \textbf{\texttt{v2.1.1-calibrated-thermal}} (promoted to \texttt{main} as \texttt{v2.1.1}, while preserving \texttt{v2.0.1} under Git tag \texttt{v2.0.1}).
+
+Table~\ref{tab:v211_ablation} and Figure~\ref{fig:v211_ablation} summarize the 3-way ablation. Adding synthetic thermal POS receipts substantially improves zero-shot \texttt{CORU} schema validity ($0.8400 \rightarrow 1.0000$) and halves numeral script error ($0.0500 \rightarrow 0.0208$), yielding $+0.0261$ paired bootstrap $\Delta$KV-F1 ($p=0.0250$). However, \texttt{v2.1.0} regresses \texttt{test\_paired} illegible over-extraction to $0.1304$ (above the $0.08$ gate). Calibrating L3 abstention in \texttt{v2.1.1} cuts \texttt{Illegible OE} by more than half to \textbf{0.0580} (clearing the $\le 0.08$ gate) while \emph{further} improving zero-shot \texttt{CORU} transfer to \textbf{$+0.0278$ paired bootstrap $\Delta$KV-F1 ($p=0.0140$)} with $0.9800$ schema validity and $0.0000$ \texttt{test\_paired} numeral script error. Transparently, \texttt{v2.1.1} \texttt{Overall OE} ($0.0255$) sits slightly above the strict $0.0200$ synthetic gate, yet remains \textbf{$17.1\times$ lower} than \texttt{Qwen3.5-2B Base} ($0.4359$). A diagnostic audit of \texttt{CORU} ($n=50$) also reveals partial ground-truth annotations (\texttt{date\_iso}: $3/50$, \texttt{total\_raw}: $16/50$), explaining depressed absolute F1 scores across all evaluated models.
+
+\begin{table*}[t]
+\centering
+\caption{3-way thermal POS and L3 abstention calibration ablation (\texttt{v2.0.1} $\rightarrow$ \texttt{v2.1.0-synth-thermal} $\rightarrow$ \texttt{v2.1.1-calibrated-thermal}).}
+\label{tab:v211_ablation}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Model / Tag} & \textbf{\texttt{test\_paired} F1} & \textbf{Overall OE} & \textbf{Illeg.\ OE} & \textbf{FA} & \textbf{CORU Schema} & \textbf{CORU NumErr} & \textbf{CORU FA} & \textbf{CORU $\Delta$F1 vs \texttt{v2.0.1}} \\
+\midrule
+\texttt{v2.0.1} (\texttt{revision="v2.0.1"}) & \textbf{0.8871} & \textbf{0.0141} & \textbf{0.0145} & 0.0129 & 0.8400 & 0.0500 & 0.1920 & Baseline \\
+\texttt{v2.1.0-synth-thermal} & 0.8727 & 0.0316 & 0.1304 & \textbf{0.0115} & \textbf{1.0000} & \textbf{0.0208} & \textbf{0.0640} & $+0.0261$ ($p=0.0250$) \\
+\textbf{\texttt{v2.1.1} (\texttt{main} default)} & 0.8726 & 0.0255 & \textbf{0.0580} & \textbf{0.0115} & 0.9800 & 0.0250 & 0.1360 & \textbf{$+0.0278$ ($p=0.0140$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/v2_1_1_ablation_trajectory.png}
+\caption{3-way thermal POS transfer and L3 abstention calibration ablation across \texttt{test\_paired} ($n=364$) and zero-shot \texttt{CORU} ($n=50$).}
+\label{fig:v211_ablation}
+\end{figure*}
 
 \section{Limitations, Ethics \& Reproducibility}
 

@@ -1,0 +1,17 @@
+{
+  "id": "tahadhiab/aradegdoc-export-gguf-cpu-v2-1-1",
+  "title": "AraDegDoc Export GGUF CPU (v2.1.1)",
+  "code_file": "11_export_gguf_v2_1_1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "tahadhiab/hf-token-secret"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

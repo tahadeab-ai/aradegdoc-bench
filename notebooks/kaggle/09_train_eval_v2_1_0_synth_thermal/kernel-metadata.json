@@ -1,0 +1,15 @@
+{
+  "id": "tahadhiab/aradegdoc-v2-1-0-synth-thermal-train-eval",
+  "title": "AraDegDoc v2.1.0-synth-thermal Train & Frozen Eval (T4x2)",
+  "code_file": "09_train_eval_v2_1_0_synth_thermal.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tahadhiab/hf-token-secret"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
