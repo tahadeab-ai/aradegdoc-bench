@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or model, please cite it using the metadata from this file."
+title: "AraDegDoc-Bench: Abstention-Calibrated Arabic/Bilingual Degraded Document Extraction Benchmark"
+type: software
+authors:
+  - given-names: "Taha Mohammed Mohammed Saleh"
+    family-names: "Dhiab"
+    affiliation: "Thamar University"
+    email: "tahadeab60@gmail.com"
+repository-code: "https://github.com/tahadeab-ai/aradegdoc-bench"
+url: "https://huggingface.co/spaces/tahadhiab/aradegdoc-demo"
+license: Apache-2.0
+version: "2.1.1"
+date-released: "2026-12-20"

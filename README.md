@@ -55,7 +55,7 @@
 | **HF Model (FP16 LoRA)** | https://huggingface.co/tahadhiab/aradegdoc-vlm | `v2.1.1`, `v2.0.1` tagged |
 | **HF GGUF / Ollama / Mobile LoRA** | https://huggingface.co/tahadhiab/aradegdoc-vlm-gguf | `1,407+` downloads (`v2.1.1`, `v2.0.1`) |
 | **HF Dataset** | https://huggingface.co/datasets/tahadhiab/aradegdoc-bench | `3,130` samples (`v2.1.0`, `v2.0.1`) |
-| **HF Live Demo Space** | https://huggingface.co/spaces/tahadhiab/aradegdoc-demo | Interactive Gradio demo |
+| **HF Live Demo Space** | https://huggingface.co/spaces/tahadhiab/aradegdoc-demo | Live ZeroGPU Gradio Space |
 
 ## Benchmark Results
 
