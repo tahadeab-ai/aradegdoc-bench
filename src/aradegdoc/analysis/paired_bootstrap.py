@@ -20,12 +20,14 @@ def paired_cluster_bootstrap(
         raise ValueError("cluster_ids, f1_new, and f1_baseline must have equal length")
     if not cluster_ids:
         raise ValueError("inputs must be non-empty")
+    if n_replicates < 1:
+        raise ValueError("n_replicates must be >= 1")
 
     clusters: dict[str, list[tuple[float, float]]] = defaultdict(list)
     for cid, a, b in zip(cluster_ids, f1_new, f1_baseline, strict=True):
         clusters[cid].append((a, b))
 
-    keys = list(clusters.keys())
+    keys = sorted(clusters.keys())
     n_clusters = len(keys)
     rng = random.Random(seed)
 

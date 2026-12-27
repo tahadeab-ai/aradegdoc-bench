@@ -53,19 +53,25 @@ def _render_html_to_pdf_bytes(html: str) -> bytes | None:
         html_path = Path(tmp) / "receipt.html"
         pdf_path = Path(tmp) / "receipt.pdf"
         html_path.write_text(html, encoding="utf-8")
-        subprocess.run(
-            [
-                str(browser),
-                "--headless",
-                "--disable-gpu",
-                "--no-pdf-header-footer",
-                f"--print-to-pdf={pdf_path}",
-                html_path.as_uri(),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        try:
+            subprocess.run(
+                [
+                    str(browser),
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--no-pdf-header-footer",
+                    f"--print-to-pdf={pdf_path}",
+                    html_path.as_uri(),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if not pdf_path.exists():
+            return None
         return pdf_path.read_bytes()
 
 
@@ -181,7 +187,7 @@ def generate_thermal_receipt(
     if pdf_bytes is None:
         raise RuntimeError("WeasyPrint is required for thermal POS rendering (Pillow fallback disabled).")
 
-    import fitz
+    import pymupdf as fitz
 
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     try:

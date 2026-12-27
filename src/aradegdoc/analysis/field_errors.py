@@ -10,38 +10,39 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from aradegdoc.eval.metrics import SCALAR_FIELDS as _EVAL_SCALAR_FIELDS
 from aradegdoc.schema import BenchmarkSample, DocRecord
 
-SCALAR_FIELDS: tuple[str, ...] = (
-    "document_type",
-    "document_id",
-    "date_raw",
-    "date_iso",
-    "vendor_name",
-    "total_raw",
-    "total_num",
-    "currency",
-    "tax_num",
-    "is_handwritten",
-    "has_stamp",
-)
+# Canonical DocRecord scalar fields (single source of truth with frozen eval).
+SCALAR_FIELDS: tuple[str, ...] = tuple(_EVAL_SCALAR_FIELDS)
 
 
 def audit_field_errors(samples_path: Path, predictions_path: Path) -> dict[str, Any]:
     """Compute per-field TP/FP-on-null/FN/exact-match and schema validation failure audit."""
     samples: dict[str, BenchmarkSample] = {}
     with samples_path.open(encoding="utf-8") as f:
-        for line in f:
+        for line_no, line in enumerate(f, start=1):
             if line.strip():
                 s = BenchmarkSample.model_validate_json(line)
-                samples[s.metadata.sample_id] = s
+                sid = s.metadata.sample_id
+                if sid in samples:
+                    raise ValueError(f"{samples_path}:{line_no}: duplicate sample_id {sid!r}")
+                samples[sid] = s
 
     preds: dict[str, str] = {}
     with predictions_path.open(encoding="utf-8") as f:
-        for line in f:
+        for line_no, line in enumerate(f, start=1):
             if line.strip():
                 row = json.loads(line)
-                preds[row["sample_id"]] = row["prediction"]
+                if not isinstance(row, dict) or "sample_id" not in row or "prediction" not in row:
+                    raise ValueError(
+                        f"{predictions_path}:{line_no}: expected JSON object with "
+                        "'sample_id' and 'prediction' keys"
+                    )
+                sid = str(row["sample_id"])
+                if sid in preds:
+                    raise ValueError(f"{predictions_path}:{line_no}: duplicate sample_id {sid!r}")
+                preds[sid] = row["prediction"]
 
     per_field: dict[str, dict[str, Any]] = {
         k: {
@@ -56,20 +57,25 @@ def audit_field_errors(samples_path: Path, predictions_path: Path) -> dict[str, 
     }
 
     json_parse_failures = 0
+    missing_predictions = 0
     pydantic_failures = 0
     validation_error_types: Counter[str] = Counter()
 
-    for sid, sample in samples.items():
-        raw_pred = preds.get(sid, "")
+    for sid in sorted(samples.keys()):
+        sample = samples[sid]
         parsed_dict: dict[str, Any] | None = None
-        try:
-            obj = json.loads(raw_pred)
-            if isinstance(obj, dict):
-                parsed_dict = obj
-            else:
+        if sid not in preds:
+            missing_predictions += 1
+        else:
+            raw_pred = preds[sid]
+            try:
+                obj = json.loads(raw_pred)
+                if isinstance(obj, dict):
+                    parsed_dict = obj
+                else:
+                    json_parse_failures += 1
+            except (json.JSONDecodeError, TypeError, ValueError):
                 json_parse_failures += 1
-        except json.JSONDecodeError:
-            json_parse_failures += 1
 
         if parsed_dict is not None:
             try:
@@ -103,9 +109,10 @@ def audit_field_errors(samples_path: Path, predictions_path: Path) -> dict[str, 
     return {
         "num_samples": len(samples),
         "schema_validation_audit": {
+            "missing_predictions": missing_predictions,
             "json_parse_failures": json_parse_failures,
             "pydantic_validation_failures": pydantic_failures,
-            "error_breakdown": dict(validation_error_types),
+            "error_breakdown": dict(sorted(validation_error_types.items())),
         },
         "per_field": per_field,
     }
