@@ -179,3 +179,7 @@ python -m aradegdoc.eval smoke-local/samples.jsonl smoke-local/predictions.jsonl
 ## License
 
 Code, documentation, and synthetic benchmark assets are released under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)). In `test_real`, the `LedgerLens` subset is Apache-2.0 and the `CORU` smartphone receipt subset remains MIT. Verify external base model (`Qwen3.5-2B`) license terms separately before commercial redistribution.
+
+---
+
+**Author:** Taha Dhiab (`tahadeab60@gmail.com`) · [GitHub](https://github.com/tahadeab-ai) · [Hugging Face](https://huggingface.co/tahadhiab) · [LinkedIn](https://www.linkedin.com/in/taha-dhiab)
